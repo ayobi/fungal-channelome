@@ -1,0 +1,189 @@
+PFAM_URL := https://ftp.ebi.ac.uk/pub/databases/Pfam/current_release
+WORK     := work
+RESULTS  := results
+CPUS     ?= 4
+
+.PHONY: all test pfam proteomes profiles scan summarize diagnose heatmap redundancy control phylogeny clades busco reference motifs annotate dark context rescan clean
+
+all: summarize
+
+## run both self-tests (no network, no data) - do this first
+test:
+	python3 tests/test_logic.py
+	@echo
+	python3 tests/test_integration.py
+	@echo
+	python3 bin/annotate_family.py --self-test
+	@echo
+	python3 bin/dark_regions.py --self-test
+	@echo
+	python3 bin/cluster_context.py --self-test
+
+## download Pfam-A.hmm and the clan table (~400 MB compressed)
+pfam: $(WORK)/pfam/Pfam-A.hmm.gz $(WORK)/pfam/Pfam-A.clans.tsv.gz
+
+$(WORK)/pfam/Pfam-A.hmm.gz:
+	mkdir -p $(WORK)/pfam
+	curl -L --fail -o $@ $(PFAM_URL)/Pfam-A.hmm.gz
+
+$(WORK)/pfam/Pfam-A.clans.tsv.gz:
+	mkdir -p $(WORK)/pfam
+	curl -L --fail -o $@ $(PFAM_URL)/Pfam-A.clans.tsv.gz
+
+## fetch proteomes (NCBI automatic, JGI listed for manual download)
+proteomes:
+	bash bin/fetch_proteomes.sh $(WORK)/proteomes
+
+## build the subset profile library, resolving family names against real Pfam
+profiles: pfam
+	python3 bin/build_profiles.py \
+	  --pfam-hmm $(WORK)/pfam/Pfam-A.hmm.gz \
+	  --clans $(WORK)/pfam/Pfam-A.clans.tsv.gz \
+	  --families config/channel_families.tsv \
+	  --out-dir $(WORK)/profiles
+
+## scan every proteome
+scan: $(WORK)/hits.tsv
+
+$(WORK)/hits.tsv:
+	python3 bin/scan.py \
+	  --hmm $(WORK)/profiles/channelome.hmm \
+	  --proteomes $(WORK)/proteomes \
+	  --out $(WORK)/hits.tsv \
+	  --cpus $(CPUS)
+
+## collapse to architectures and the species matrix
+summarize: $(WORK)/hits.tsv
+	python3 bin/summarize.py \
+	  --hits $(WORK)/hits.tsv \
+	  --manifest config/species_manifest.tsv \
+	  --out-dir $(RESULTS)
+
+## audit the counts for proteome inflation and fragmented gene models
+diagnose: $(RESULTS)/proteins.tsv
+	python3 bin/diagnose.py \
+	  --proteins $(RESULTS)/proteins.tsv \
+	  --proteomes $(WORK)/proteomes \
+	  --out $(RESULTS)/diagnosis.tsv
+
+## one radiated subfamily, or a broad complement? (needs mmseqs2; tree is pip-only)
+phylogeny: $(WORK)/hits.tsv
+	python3 bin/phylogeny.py \
+	  --hits $(WORK)/hits.tsv \
+	  --proteomes $(WORK)/proteomes \
+	  --hmm $(WORK)/profiles/channelome.hmm \
+	  --proteins $(RESULTS)/proteins.tsv \
+	  --out-dir $(RESULTS) \
+	  --cpus $(CPUS)
+
+## name the subfamilies from their own selectivity filters - no reference needed
+motifs: $(RESULTS)/domains.afa
+	python3 bin/motifs.py \
+	  --alignment $(RESULTS)/domains.afa \
+	  --annotation $(RESULTS)/tree_annotation.tsv \
+	  --out $(RESULTS)/filters.tsv
+
+## where the dark clusters sit, and whether they are confined to the family
+context: $(RESULTS)/dark_clusters.tsv
+	python3 bin/cluster_context.py \
+	  --clusters $(RESULTS)/dark_clusters.tsv \
+	  --regions $(RESULTS)/dark_regions.tsv \
+	  --annotation $(RESULTS)/tree_annotation.tsv \
+	  --proteome-dir $(WORK)/proteomes \
+	  --fasta-dir $(RESULTS) \
+	  --cluster 1 2 3 \
+	  --threads $(CPUS)
+
+## what Pfam CANNOT see: the dark regions, and whether they match each other
+dark: $(RESULTS)/tree_annotation.tsv
+	python3 bin/dark_regions.py \
+	  --annotation $(RESULTS)/tree_annotation.tsv \
+	  --hits $(WORK)/hits.tsv \
+	  --proteome-dir $(WORK)/proteomes \
+	  --out-dir $(RESULTS) \
+	  --top 4 \
+	  --control Allomyces_macrogynus__KNE61755.1__0 \
+	  --threads $(CPUS)
+
+## what ELSE is in the expanded proteins: full-Pfam accessory-domain annotation
+annotate: $(RESULTS)/tree_annotation.tsv
+	python3 bin/annotate_family.py \
+	  --annotation $(RESULTS)/tree_annotation.tsv \
+	  --proteome-dir $(WORK)/proteomes \
+	  --pfam $(WORK)/pfam/Pfam-A.hmm.gz \
+	  --out-dir $(RESULTS) \
+	  --top 5 \
+	  --control Allomyces_macrogynus__KNE61755.1__0 \
+	  --cpus $(CPUS)
+
+## BUSCO completeness per proteome - the denominator for every absence claim
+busco:
+	python3 bin/busco_table.py \
+	  --proteomes $(WORK)/proteomes \
+	  --busco-dir $(WORK)/busco \
+	  --diagnosis $(RESULTS)/diagnosis.tsv \
+	  --expansion $(RESULTS)/expansion.tsv \
+	  --out $(RESULTS)/busco.tsv \
+	  --cpus $(CPUS)
+
+## place characterised channels in the subfamily structure: REFS=refs.faa or ACC=X,Y
+reference: $(RESULTS)/domains.faa
+	python3 bin/place_reference.py \
+	  $(if $(REFS),--fasta $(REFS)) $(if $(ACC),--accessions $(ACC)) \
+	  --domains $(RESULTS)/domains.faa \
+	  --annotation $(RESULTS)/tree_annotation.tsv \
+	  --hmm $(WORK)/profiles/channelome.hmm \
+	  --out $(RESULTS)/reference_placement.tsv \
+	  --cpus $(CPUS)
+
+## read the tree: is each subfamily a real clade, and what sits nearest to it?
+clades: $(RESULTS)/domains.nwk
+	python3 bin/read_tree.py \
+	  --tree $(RESULTS)/domains.nwk \
+	  --annotation $(RESULTS)/tree_annotation.tsv \
+	  --out $(RESULTS)/clades.tsv
+
+## THE CONTROL: scan matched unrelated families and correct for genome-wide expansion
+control: $(WORK)/control_hits.tsv
+	python3 bin/background.py \
+	  --channel-hits $(WORK)/hits.tsv \
+	  --control-hits $(WORK)/control_hits.tsv \
+	  --proteins $(RESULTS)/proteins.tsv \
+	  --sizes $(WORK)/hits.tsv.proteome_sizes.tsv \
+	  --out $(RESULTS)/expansion.tsv
+
+$(WORK)/control_profiles/channelome.hmm: pfam config/control_families.tsv
+	python3 bin/build_profiles.py \
+	  --pfam-hmm $(WORK)/pfam/Pfam-A.hmm.gz \
+	  --clans $(WORK)/pfam/Pfam-A.clans.tsv.gz \
+	  --families config/control_families.tsv \
+	  --out-dir $(WORK)/control_profiles
+
+$(WORK)/control_hits.tsv: $(WORK)/control_profiles/channelome.hmm
+	python3 bin/scan.py \
+	  --hmm $(WORK)/control_profiles/channelome.hmm \
+	  --proteomes $(WORK)/proteomes \
+	  --out $(WORK)/control_hits.tsv \
+	  --cpus $(CPUS)
+
+## cluster pore candidates per species to test for assembly redundancy (needs mmseqs2)
+redundancy: $(RESULTS)/proteins.tsv
+	python3 bin/redundancy.py \
+	  --proteins $(RESULTS)/proteins.tsv \
+	  --proteomes $(WORK)/proteomes \
+	  --out $(RESULTS)/redundancy.tsv
+
+## render results/heatmap.html - species x architecture, open it in a browser
+heatmap: $(RESULTS)/matrix.tsv
+	python3 bin/heatmap.py \
+	  --matrix $(RESULTS)/matrix.tsv \
+	  --diagnosis $(RESULTS)/diagnosis.tsv \
+	  --out $(RESULTS)/heatmap.html
+
+## force a fresh scan after changing config/channel_families.tsv
+rescan:
+	rm -f $(WORK)/hits.tsv
+	$(MAKE) profiles scan summarize diagnose heatmap CPUS=$(CPUS)
+
+clean:
+	rm -rf $(WORK)/hits.tsv $(WORK)/hits.tsv.proteome_sizes.tsv $(RESULTS)

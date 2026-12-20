@@ -1,0 +1,18 @@
+subfamily	role	accession	family	n_proteins	n_total	pct	description
+Gigaspora_margarita__KAF0552643.1__0	test	PF23317	YVC1_C	1	69	1	Calcium channel YVC1-like, C-terminal
+Rhizopus_delemar__XP_067527472.1__3	test	PF03914	CBF	2	19	11	CBF/Mak21 family
+Rhizopus_delemar__XP_067527472.1__3	test	PF36196	Mak21	2	19	11	Mak21 domain
+Rhizopus_delemar__XP_067527472.1__3	test	PF30691	SPAC589_03c-like	1	19	5	Uncharacterized protein C589.03c-like
+Rhizopus_delemar__XP_067527472.1__3	test	PF08016	PKD_channel	1	19	5	Polycystin cation channel
+Saccharomyces_cerevisiae__NP_011733.3__2	test	PF03914	CBF	2	17	12	CBF/Mak21 family
+Saccharomyces_cerevisiae__NP_011733.3__2	test	PF36196	Mak21	2	17	12	Mak21 domain
+Saccharomyces_cerevisiae__NP_011733.3__2	test	PF30691	SPAC589_03c-like	1	17	6	Uncharacterized protein C589.03c-like
+Saccharomyces_cerevisiae__NP_011733.3__2	test	PF08016	PKD_channel	1	17	6	Polycystin cation channel
+Allomyces_macrogynus__KNE62264.1__0	test	PF03914	CBF	1	12	8	CBF/Mak21 family
+Allomyces_macrogynus__KNE62264.1__0	test	PF36196	Mak21	1	12	8	Mak21 domain
+Allomyces_macrogynus__KNE61755.1__0	CONTROL	PF00226	DnaJ	2	8	25	DnaJ domain
+Allomyces_macrogynus__KNE61755.1__0	CONTROL	PF13432	TPR_16	2	8	25	Tetratricopeptide repeat
+Allomyces_macrogynus__KNE61755.1__0	CONTROL	PF13181	TPR_8	2	8	25	Tetratricopeptide repeat
+Allomyces_macrogynus__KNE61755.1__0	CONTROL	PF13174	TPR_6	1	8	12	Tetratricopeptide repeat
+Allomyces_macrogynus__KNE61755.1__0	CONTROL	PF13414	TPR_11	1	8	12	TPR repeat
+Allomyces_macrogynus__KNE61755.1__0	CONTROL	PF13431	TPR_17	1	8	12	Tetratricopeptide repeat

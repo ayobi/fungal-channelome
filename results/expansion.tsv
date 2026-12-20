@@ -1,0 +1,17 @@
+species	n_proteins	channel	control	channel_per_1k	control_per_1k	expansion_index
+Allomyces macrogynus	19447	96	1804	4.936	92.765	2.710
+Gigaspora margarita	29544	129	2770	4.366	93.758	2.371
+Spizellomyces punctatus	9422	40	967	4.245	102.632	2.106
+Gigaspora rosea	31247	82	3307	2.624	105.834	1.263
+Candida albicans	6030	13	609	2.156	100.995	1.087
+Neurospora crassa	10812	21	1006	1.942	93.045	1.063
+Batrachochytrium dendrobatidis	8386	16	770	1.908	91.820	1.058
+Rhizopus delemar	17459	27	1326	1.546	75.949	1.037
+Rhizophagus irregularis	31153	52	2749	1.669	88.242	0.963
+Coprinopsis cinerea	13356	20	1061	1.497	79.440	0.960
+Mucor lusitanicus	11532	25	1330	2.168	115.331	0.957
+Cordyceps militaris	9651	19	1137	1.969	117.812	0.851
+Saccharomyces cerevisiae	6021	10	626	1.661	103.969	0.813
+Schizophyllum commune	16193	19	1241	1.173	76.638	0.780
+Trichoderma harzianum	14065	20	1650	1.422	117.312	0.617
+Aspergillus nidulans	10453	16	1329	1.531	127.141	0.613

@@ -1,0 +1,62 @@
+# Profile families for the fungal channelome scan.
+# Families are specified BY NAME. Accessions are resolved from the real
+# Pfam-A.hmm at build time, so a wrong/renamed name fails loudly instead of
+# silently scoring zero. See bin/build_profiles.py.
+#
+# role:
+#   pore        - forms/contributes an ion-conducting pore
+#   accessory   - regulatory domain that distinguishes channel subtypes
+#   transporter - carrier, not a channel (context for the parts list)
+#   pump        - primary active transport (sets the membrane potential)
+#   architecture- septal pore / network continuity machinery
+#
+# clan_expand: if yes, every Pfam family in the named clan is added too.
+# This is the point of the design: you do not have to remember every family.
+#
+# name	role	clan_expand	note
+Ion_trans	pore	CL0030	6TM voltage-gated fold; 4x repeat = Cav/Nav-like, 1x = Kv/TRP/CNG
+Ion_trans_2	pore	-	2TM pore-only; 2x tandem = K2P/TOK, 1x = Kir-like
+Ion_trans_N	accessory	-	N-terminal extension of some Ion_trans proteins
+KCNQ_channel	pore	-	picked up by clan expansion on some releases; kept explicit
+TrkH	transporter	-	Trk/Ktr/HKT cation transport; fungal Trk1/Trk2
+TrkA_N	accessory	-	RCK-like nucleotide-binding regulatory domain
+Ank	accessory	-	ankyrin repeat; with 1x Ion_trans implies TRP-like
+Ank_2	accessory	-	ankyrin repeat variant
+Ank_4	accessory	-	ankyrin repeat variant
+Ank_5	accessory	-	ankyrin repeat variant
+cNMP_binding	accessory	-	cyclic-nucleotide binding; with Ion_trans implies CNG/HCN-like
+PKD_channel	pore	-	polycystin/TRPP-like channel
+Voltage_CLC	pore	-	CLC chloride channel/antiporter
+CBS	accessory	-	CBS pair, cytosolic regulator of CLC and others
+MS_channel_1st	pore	-	MscS TM helices 2/3 (PF21088); Pfam split the old MS_channel into four
+MS_channel_2nd	pore	-	MscS beta-domain, SH3-like barrel (PF00924, the old MS_channel name)
+MS_channel_3rd	pore	-	MscS C-terminal alpha/beta domain (PF21082)
+MscS_TM	pore	-	MscS inner membrane domain 1 (PF12794)
+MscL	pore	-	MscL mechanosensitive channel of large conductance
+RSN1_TM	pore	-	OSCA/TMEM63 hyperosmolality-gated channel, TM region
+RSN1_7TM	pore	-	OSCA/TMEM63 7TM region
+PHM7_cyt	accessory	-	OSCA/TMEM63 cytosolic domain
+PIEZO	pore	-	Piezo mechanosensitive channel, TM region (PF15917). Name is UPPERCASE in Pfam.
+Piezo_cap	accessory	-	Piezo extracellular cap domain (PF12166)
+P2X_receptor	pore	-	ATP-gated channel; reported in some basal fungi, absent in Dikarya
+Mid1	accessory	-	stretch-activated Ca2+ channel regulatory subunit (Cch1 partner)
+MCU	pore	-	mitochondrial calcium uniporter
+Porin_3	pore	-	eukaryotic/mitochondrial porin, i.e. VDAC (PF01459). "VDAC" is not a Pfam name.
+E1-E2_ATPase	pump	-	P-type ATPase core; PMA1 proton pump lives here
+Cation_ATPase_N	pump	-	P-type ATPase N-terminal
+Cation_ATPase_C	pump	-	P-type ATPase C-terminal
+Hydrolase	pump	-	haloacid dehalogenase-like hydrolase domain of P-type ATPases
+ATP-synt_ab	pump	-	V-ATPase catalytic subunits (vacuolar proton pump)
+V_ATPase_I	pump	-	V-ATPase subunit a (V0)
+MIP	transporter	-	aquaporin/MIP; water and some solute flux
+PEX11	architecture	-	peroxisomal biogenesis factor 11 (PF05648). Name is UPPERCASE in Pfam.
+DUF3129	architecture	-	UNVERIFIED: guessed for septal pore associated (SPA) proteins. Confirm against your Pfam release before trusting.
+#
+# REMOVED, and why:
+#   SPC18 - my error. Signal peptidase, nothing to do with septal pores.
+#   HEX1  - Pfam has no family that separates the Woronin body protein from
+#           eIF5A. Hex1 arose from an eIF5A duplication and InterPro's
+#           eIF5A-like entry explicitly includes it, so an HMM hit would be the
+#           real translation factor in every eukaryote scanned. The Woronin
+#           axis needs reciprocal best hits against characterised Hex1
+#           sequences, or a custom HMM built from them - not Pfam.

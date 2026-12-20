@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fungal channelome - architecture by species</title>
+<style>
+  .viz-root{
+    color-scheme:light;
+    --surface-1:#ffffff; --page:#f9f9f9;
+    --text-primary:#191919; --text-secondary:#666666;
+    --grid:#e7e7e7; --axis:#c2c2c2; --border:rgba(11,11,11,0.10);
+    --zero:#f4f4f4;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:where(:not([data-theme="light"])) .viz-root{
+      color-scheme:dark;
+      --surface-1:#191919; --page:#0b0b0b;
+      --text-primary:#efefef; --text-secondary:#9c9c9c;
+      --grid:#303030; --axis:#474747; --border:rgba(255,255,255,0.10);
+      --zero:#232323;
+    }
+  }
+  :root[data-theme="dark"] .viz-root{
+    color-scheme:dark;
+    --surface-1:#191919; --page:#0b0b0b;
+    --text-primary:#efefef; --text-secondary:#9c9c9c;
+    --grid:#303030; --axis:#474747; --border:rgba(255,255,255,0.10);
+    --zero:#232323;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--page);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+  .viz-root{background:var(--page);color:var(--text-primary);padding:28px 22px 40px;min-height:100vh}
+  h1{font-size:19px;font-weight:600;margin:0 0 4px}
+  .sub{font-size:13px;color:var(--text-secondary);margin:0 0 18px;max-width:70ch;line-height:1.5}
+  .controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+  button{font:inherit;font-size:12.5px;padding:5px 11px;border-radius:7px;cursor:pointer;
+    border:1px solid var(--border);background:var(--surface-1);color:var(--text-primary)}
+  button[aria-pressed="true"]{background:#257de0;border-color:#257de0;color:#fff}
+  .panel{background:var(--surface-1);border:1px solid var(--border);border-radius:10px;
+    padding:18px 16px 14px;overflow-x:auto}
+  table{border-collapse:separate;border-spacing:2px;font-size:12px;
+    font-variant-numeric:tabular-nums}
+  th{font-weight:500;color:var(--text-secondary);text-align:left;padding:0 4px;font-size:11.5px}
+  th.col{writing-mode:vertical-rl;transform:rotate(180deg);height:78px;
+    vertical-align:bottom;padding:4px 0;white-space:nowrap}
+  td.sp{white-space:nowrap;padding-right:10px;font-style:italic;color:var(--text-primary)}
+  td.meta{white-space:nowrap;color:var(--text-secondary);font-size:11px;
+    padding-right:10px;font-style:normal}
+  td.num{text-align:right;color:var(--text-secondary);padding-right:4px;font-size:11px}
+  .cell{width:34px;height:26px;border-radius:4px;text-align:center;line-height:26px;
+    font-size:11px;cursor:default;position:relative}
+  .cell.z{background:var(--zero);color:var(--text-secondary);opacity:.55}
+  .bar{height:7px;border-radius:3px;background:#257de0;display:inline-block;vertical-align:middle}
+  .legend{display:flex;align-items:center;gap:7px;margin-top:14px;font-size:11.5px;
+    color:var(--text-secondary);flex-wrap:wrap}
+  .sw{width:19px;height:11px;border-radius:2px;border:1px solid var(--border)}
+  #tip{position:fixed;pointer-events:none;opacity:0;transition:opacity .09s;
+    background:var(--surface-1);color:var(--text-primary);border:1px solid var(--border);
+    border-radius:8px;padding:8px 11px;font-size:12px;line-height:1.5;max-width:270px;
+    box-shadow:0 4px 14px rgba(0,0,0,.14);z-index:99}
+  #tip b{font-weight:600}
+  .note{font-size:11.5px;color:var(--text-secondary);margin-top:12px;line-height:1.5;max-width:76ch}
+  #tableview{display:none;margin-top:16px}
+  #tableview table{border-spacing:0}
+  #tableview th,#tableview td{border-bottom:1px solid var(--grid);padding:5px 9px;font-style:normal}
+  #tableview td.sp{font-style:italic}
+</style></head>
+<body><div class="viz-root">
+  <h1>Candidate channel architectures across the fungal tree</h1>
+  <p class="sub">Rows ordered by candidate pore proteins per 1000 predicted proteins.
+  Colour is logarithmic &mdash; counts span two orders of magnitude, and a linear ramp
+  would leave almost every cell blank. A domain hit is a <em>candidate</em>, not a
+  characterised channel.</p>
+
+  <div class="controls">
+    <button id="bCount" aria-pressed="true">Raw counts</button>
+    <button id="bRate" aria-pressed="false">Per 1000 proteins</button>
+    <span style="flex:1"></span>
+    <button id="bTable" aria-pressed="false">Table view</button>
+    <button id="bTheme">Toggle dark</button>
+  </div>
+
+  <div class="panel">
+    <table id="grid"></table>
+    <div class="legend" id="legend"></div>
+  </div>
+
+  <div id="tableview" class="panel"></div>
+  <p class="note" id="note"></p>
+  <div id="tip" role="tooltip"></div>
+
+<script>
+const D = {"rows": [{"species": "Allomyces macrogynus", "clade": "Blastocladiomycota", "septation": "septate", "ephys": "membrane_pot", "n_proteins": 19447, "total": 96, "per1k": 4.94, "counts": {"Cav/Nav-fold (4x 6TM repeat) - Cch1 candidate": 7, "tandem pore (K2P/TOK-like)": 0, "single 6TM (Kv/TRP/CNG-like, tetramerising)": 23, "single pore-only domain (Kir-like)": 8, "CNG/HCN-like (6TM + cyclic-nucleotide binding)": 11, "CLC chloride channel/antiporter": 12, "mechanosensitive (MscS/MscL family)": 11, "OSCA/TMEM63 hyperosmolality-gated": 11, "P2X ATP-gated": 2, "mitochondrial calcium uniporter": 5, "mitochondrial porin (VDAC/Tom40)": 6}}, {"species": "Gigaspora margarita", "clade": "Mucoromycota/Glomeromycotina", "septation": "coenocytic", "ephys": "membrane_pot", "n_proteins": 29544, "total": 129, "per1k": 4.37, "counts": {"Cav/Nav-fold (4x 6TM repeat) - Cch1 candidate": 2, "tandem pore (K2P/TOK-like)": 0, "single 6TM (Kv/TRP/CNG-like, tetramerising)": 104, "single pore-only domain (Kir-like)": 1, "CNG/HCN-like (6TM + cyclic-nucleotide binding)": 0, "CLC chloride channel/antiporter": 5, "mechanosensitive (MscS/MscL family)": 2, "OSCA/TMEM63 hyperosmolality-gated": 5, "P2X ATP-gated": 6, "mitochondrial calcium uniporter": 0, "mitochondrial porin (VDAC/Tom40)": 4}}, {"species": "Spizellomyces punctatus", "clade": "Chytridiomycota", "septation": "coenocytic", "ephys": "none", "n_proteins": 9422, "total": 40, "per1k": 4.25, "counts": {"Cav/Nav-fold (4x 6TM repeat) - Cch1 candidate": 0, "tandem pore (K2P/TOK-like)": 1, "single 6TM (Kv/TRP/CNG-like, tetramerising)": 9, "single pore-only domain (Kir-like)": 1, "CNG/HCN-like (6TM + cyclic-nucleotide binding)": 3, "CLC chloride channel/antiporter": 4, "mechanosensitive (MscS/MscL family)": 9, "OSCA/TMEM63 hyperosmolality-gated": 7, "P2X ATP-gated": 1, "mitochondrial calcium uniporter": 2, "mitochondrial porin (VDAC/Tom40)": 3}}, {"species": "Gigaspora rosea", "clade": "Mucoromycota/Glomeromycotina", "septation": "coenocytic", "ephys": "none", "n_proteins": 31247, "total": 82, "per1k": 2.62, "counts": {"Cav/Nav-fold (4x 6TM repeat) - Cch1 candidate": 1, "tandem pore (K2P/TOK-like)": 0, "single 6TM (Kv/TRP/CNG-like, tetramerising)": 65, "single pore-only domain (Kir-like)": 1, "CNG/HCN-like (6TM + cyclic-nucleotide binding)": 0, "CLC chloride channel/antiporter": 3, "mechanosensitive (MscS/MscL family)": 2, "OSCA/TMEM63 hyperosmolality-gated": 5, "P2X ATP-gated": 3, "mitochondrial calcium uniporter": 0, "mitochondrial porin (VDAC/Tom40)": 2}}, {"species": "Mucor lusitanicus", "clade": "Mucoromycota/Mucoromycotina", "septation": "coenocytic", "ephys": "galvanotropism", "n_proteins": 11532, "total": 25, "per1k": 2.17, "counts": {"Cav/Nav-fold (4x 6TM repeat) - Cch1 candidate": 3, "tandem pore (K2P/TOK-like)": 0, "single 6TM (Kv/TRP/CNG-like, tetramerising)": 4, "single pore-only domain (Kir-like)": 2, "CNG/HCN-like (6TM + cyclic-nucleotide binding)": 0, "CLC chloride channel/antiporter": 2, "mechanosensitive (MscS/MscL family)": 4, "OSCA/TMEM63 hyperosmolality-gated": 7, "P2X ATP-gated": 0, "mitochondrial calcium uniporter": 0, "mitochondrial porin (VDAC/Tom40)": 3}}, {"species": "Candida albicans", "clade": "Ascomycota/Saccharomycetes", "septation": "pseudohyphal", "ephys": "galvanotropism", "n_proteins": 6030, "total": 13, "per1k": 2.16, "counts": {"Cav/Nav-fold (4x 6TM repeat) - Cch1 candidate": 1, "tandem pore (K2P/TOK-like)": 1, "single 6TM (Kv/TRP/CNG-like, tetramerising)": 1, "single pore-only domain (Kir-like)": 0, "CNG/HCN-like (6TM + cyclic-nucleotide binding)": 0, "CLC chloride channel/antiporter": 3, "mechanosensitive (MscS/MscL family)": 0, "OSCA/TMEM63 hyperosmolality-gated": 5, "P2X ATP-gated": 0, "mitochondrial calcium uniporter": 0, "mitochondrial porin (VDAC/Tom40)": 2}}, {"species": "Cordyceps militaris", "clade": "Ascomycota/Sordariomycetes", "septation": "septate", "ephys": "extracellular", "n_proteins": 9651, "total": 19, "per1k": 1.97, "counts": {"Cav/Nav-fold (4x 6TM repeat) - Cch1 candidate": 1, "tandem pore (K2P/TOK-like)": 1, "single 6TM (Kv/TRP/CNG-like, tetramerising)": 3, "single pore-only domain (Kir-like)": 0, "CNG/HCN-like (6TM + cyclic-nucleotide binding)": 0, "CLC chloride channel/antiporter": 3, "mechanosensitive (MscS/MscL family)": 3, "OSCA/TMEM63 hyperosmolality-gated": 5, "P2X ATP-gated": 0, "mitochondrial calcium uniporter": 1, "mitochondrial porin (VDAC/Tom40)": 2}}, {"species": "Neurospora crassa", "clade": "Ascomycota/Sordariomycetes", "septation": "septate", "ephys": "intracellular", "n_proteins": 10812, "total": 21, "per1k": 1.94, "counts": {"Cav/Nav-fold (4x 6TM repeat) - Cch1 candidate": 1, "tandem pore (K2P/TOK-like)": 2, "single 6TM (Kv/TRP/CNG-like, tetramerising)": 2, "single pore-only domain (Kir-like)": 0, "CNG/HCN-like (6TM + cyclic-nucleotide binding)": 0, "CLC chloride channel/antiporter": 4, "mechanosensitive (MscS/MscL family)": 3, "OSCA/TMEM63 hyperosmolality-gated": 6, "P2X ATP-gated": 0, "mitochondrial calcium uniporter": 1, "mitochondrial porin (VDAC/Tom40)": 2}}, {"species": "Batrachochytrium dendrobatidis", "clade": "Chytridiomycota", "septation": "coenocytic", "ephys": "none", "n_proteins": 8386, "total": 16, "per1k": 1.91, "counts": {"Cav/Nav-fold (4x 6TM repeat) - Cch1 candidate": 0, "tandem pore (K2P/TOK-like)": 0, "single 6TM (Kv/TRP/CNG-like, tetramerising)": 3, "single pore-only domain (Kir-like)": 0, "CNG/HCN-like (6TM + cyclic-nucleotide binding)": 0, "CLC chloride channel/antiporter": 3, "mechanosensitive (MscS/MscL family)": 4, "OSCA/TMEM63 hyperosmolality-gated": 3, "P2X ATP-gated": 1, "mitochondrial calcium uniporter": 0, "mitochondrial porin (VDAC/Tom40)": 2}}, {"species": "Rhizophagus irregularis", "clade": "Mucoromycota/Glomeromycotina", "septation": "coenocytic", "ephys": "channel_char", "n_proteins": 31153, "total": 52, "per1k": 1.67, "counts": {"Cav/Nav-fold (4x 6TM repeat) - Cch1 candidate": 1, "tandem pore (K2P/TOK-like)": 0, "single 6TM (Kv/TRP/CNG-like, tetramerising)": 35, "single pore-only domain (Kir-like)": 1, "CNG/HCN-like (6TM + cyclic-nucleotide binding)": 0, "CLC chloride channel/antiporter": 3, "mechanosensitive (MscS/MscL family)": 2, "OSCA/TMEM63 hyperosmolality-gated": 6, "P2X ATP-gated": 1, "mitochondrial calcium uniporter": 0, "mitochondrial porin (VDAC/Tom40)": 3}}, {"species": "Saccharomyces cerevisiae", "clade": "Ascomycota/Saccharomycetes", "septation": "pseudohyphal", "ephys": "channel_char", "n_proteins": 6021, "total": 10, "per1k": 1.66, "counts": {"Cav/Nav-fold (4x 6TM repeat) - Cch1 candidate": 1, "tandem pore (K2P/TOK-like)": 1, "single 6TM (Kv/TRP/CNG-like, tetramerising)": 0, "single pore-only domain (Kir-like)": 0, "CNG/HCN-like (6TM + cyclic-nucleotide binding)": 0, "CLC chloride channel/antiporter": 1, "mechanosensitive (MscS/MscL family)": 0, "OSCA/TMEM63 hyperosmolality-gated": 4, "P2X ATP-gated": 0, "mitochondrial calcium uniporter": 0, "mitochondrial porin (VDAC/Tom40)": 3}}, {"species": "Rhizopus delemar", "clade": "Mucoromycota/Mucoromycotina", "septation": "coenocytic", "ephys": "none", "n_proteins": 17459, "total": 27, "per1k": 1.55, "counts": {"Cav/Nav-fold (4x 6TM repeat) - Cch1 candidate": 2, "tandem pore (K2P/TOK-like)": 0, "single 6TM (Kv/TRP/CNG-like, tetramerising)": 2, "single pore-only domain (Kir-like)": 2, "CNG/HCN-like (6TM + cyclic-nucleotide binding)": 0, "CLC chloride channel/antiporter": 2, "mechanosensitive (MscS/MscL family)": 4, "OSCA/TMEM63 hyperosmolality-gated": 9, "P2X ATP-gated": 0, "mitochondrial calcium uniporter": 0, "mitochondrial porin (VDAC/Tom40)": 6}}, {"species": "Aspergillus nidulans", "clade": "Ascomycota/Eurotiomycetes", "septation": "septate", "ephys": "galvanotropism", "n_proteins": 10453, "total": 16, "per1k": 1.53, "counts": {"Cav/Nav-fold (4x 6TM repeat) - Cch1 candidate": 1, "tandem pore (K2P/TOK-like)": 0, "single 6TM (Kv/TRP/CNG-like, tetramerising)": 1, "single pore-only domain (Kir-like)": 0, "CNG/HCN-like (6TM + cyclic-nucleotide binding)": 0, "CLC chloride channel/antiporter": 3, "mechanosensitive (MscS/MscL family)": 3, "OSCA/TMEM63 hyperosmolality-gated": 5, "P2X ATP-gated": 0, "mitochondrial calcium uniporter": 1, "mitochondrial porin (VDAC/Tom40)": 2}}, {"species": "Coprinopsis cinerea", "clade": "Basidiomycota/Agaricomycetes", "septation": "septate", "ephys": "none", "n_proteins": 13356, "total": 20, "per1k": 1.5, "counts": {"Cav/Nav-fold (4x 6TM repeat) - Cch1 candidate": 1, "tandem pore (K2P/TOK-like)": 2, "single 6TM (Kv/TRP/CNG-like, tetramerising)": 2, "single pore-only domain (Kir-like)": 0, "CNG/HCN-like (6TM + cyclic-nucleotide binding)": 0, "CLC chloride channel/antiporter": 2, "mechanosensitive (MscS/MscL family)": 4, "OSCA/TMEM63 hyperosmolality-gated": 6, "P2X ATP-gated": 0, "mitochondrial calcium uniporter": 1, "mitochondrial porin (VDAC/Tom40)": 2}}, {"species": "Trichoderma harzianum", "clade": "Ascomycota/Sordariomycetes", "septation": "septate", "ephys": "galvanotropism", "n_proteins": 14065, "total": 20, "per1k": 1.42, "counts": {"Cav/Nav-fold (4x 6TM repeat) - Cch1 candidate": 1, "tandem pore (K2P/TOK-like)": 1, "single 6TM (Kv/TRP/CNG-like, tetramerising)": 4, "single pore-only domain (Kir-like)": 0, "CNG/HCN-like (6TM + cyclic-nucleotide binding)": 0, "CLC chloride channel/antiporter": 3, "mechanosensitive (MscS/MscL family)": 3, "OSCA/TMEM63 hyperosmolality-gated": 5, "P2X ATP-gated": 0, "mitochondrial calcium uniporter": 1, "mitochondrial porin (VDAC/Tom40)": 2}}, {"species": "Schizophyllum commune", "clade": "Basidiomycota/Agaricomycetes", "septation": "septate", "ephys": "extracellular", "n_proteins": 16193, "total": 19, "per1k": 1.17, "counts": {"Cav/Nav-fold (4x 6TM repeat) - Cch1 candidate": 1, "tandem pore (K2P/TOK-like)": 1, "single 6TM (Kv/TRP/CNG-like, tetramerising)": 3, "single pore-only domain (Kir-like)": 0, "CNG/HCN-like (6TM + cyclic-nucleotide binding)": 0, "CLC chloride channel/antiporter": 3, "mechanosensitive (MscS/MscL family)": 3, "OSCA/TMEM63 hyperosmolality-gated": 5, "P2X ATP-gated": 0, "mitochondrial calcium uniporter": 1, "mitochondrial porin (VDAC/Tom40)": 2}}], "archCols": ["Cav/Nav-fold (4x 6TM repeat) - Cch1 candidate", "tandem pore (K2P/TOK-like)", "single 6TM (Kv/TRP/CNG-like, tetramerising)", "single pore-only domain (Kir-like)", "CNG/HCN-like (6TM + cyclic-nucleotide binding)", "CLC chloride channel/antiporter", "mechanosensitive (MscS/MscL family)", "OSCA/TMEM63 hyperosmolality-gated", "P2X ATP-gated", "mitochondrial calcium uniporter", "mitochondrial porin (VDAC/Tom40)"], "short": {"Cav/Nav-fold (4x 6TM repeat) - Cch1 candidate": "Cch1 4x", "tandem pore (K2P/TOK-like)": "TOK/K2P", "single 6TM (Kv/TRP/CNG-like, tetramerising)": "6TM 1x", "single pore-only domain (Kir-like)": "Kir-like", "CNG/HCN-like (6TM + cyclic-nucleotide binding)": "CNG/HCN", "CLC chloride channel/antiporter": "CLC", "mechanosensitive (MscS/MscL family)": "MscS/L", "OSCA/TMEM63 hyperosmolality-gated": "OSCA", "P2X ATP-gated": "P2X", "mitochondrial calcium uniporter": "MCU", "mitochondrial porin (VDAC/Tom40)": "VDAC"}, "rampLight": ["#cce3fd", "#b6d5f8", "#9dc8f7", "#84b9f3", "#6aabf1", "#519ced", "#338ced", "#257de0", "#2370cd", "#1b64be", "#1757ac", "#0f4a96", "#0e3d7e"], "rampDark": ["#0e3d7e", "#0f4a96", "#1757ac", "#1b64be", "#2370cd", "#257de0", "#338ced", "#519ced", "#6aabf1", "#84b9f3", "#9dc8f7", "#b6d5f8", "#cce3fd"]};
+const noteTxt = "";
+let mode = "count", showTable = false;
+
+const tip = document.getElementById('tip');
+function val(r, c){
+  const n = r.counts[c] || 0;
+  if (mode === "count") return n;
+  if (!r.n_proteins) return null;
+  return 1000 * n / r.n_proteins;
+}
+function maxVal(){
+  let m = 0;
+  for (const r of D.rows) for (const c of D.archCols){
+    const v = val(r, c); if (v !== null && v > m) m = v;
+  }
+  return m || 1;
+}
+function ramp(){
+  const dark = getComputedStyle(document.documentElement).colorScheme === 'dark'
+    || document.documentElement.dataset.theme === 'dark'
+    || (!document.documentElement.dataset.theme
+        && matchMedia('(prefers-color-scheme: dark)').matches);
+  return dark ? D.rampDark : D.rampLight;
+}
+function colorFor(v, m){
+  if (v === null || v === 0) return null;
+  const t = Math.log1p(v) / Math.log1p(m);          // log scale
+  const R = ramp();
+  return R[Math.min(R.length - 1, Math.max(0, Math.round(t * (R.length - 1))))];
+}
+// Pick label ink by measured contrast rather than by ramp position, so it stays
+// correct in both modes and survives any palette swap.
+function ink(hex){
+  const ch = hex.slice(1).match(/../g).map(h => parseInt(h, 16) / 255)
+    .map(v => v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4));
+  const L = 0.2126 * ch[0] + 0.7152 * ch[1] + 0.0722 * ch[2];
+  return (1.05 / (L + 0.05)) >= ((L + 0.05) / 0.05) ? "#ffffff" : "#0b0b0b";
+}
+function fmt(v){
+  if (v === null) return "-";
+  if (mode === "count") return String(v);
+  return v < 0.1 ? v.toFixed(2) : v.toFixed(1);
+}
+
+function render(){
+  const m = maxVal(), maxRate = Math.max(...D.rows.map(r => r.per1k || 0));
+  let h = "<thead><tr><th></th><th></th><th></th><th></th>";
+  for (const c of D.archCols) h += `<th class="col">${D.short[c]}</th>`;
+  h += "</tr></thead><tbody>";
+  D.rows.forEach((r, i) => {
+    const w = r.per1k ? Math.round(44 * r.per1k / maxRate) : 0;
+    h += `<tr><td class="sp">${r.species}</td>`
+       + `<td class="meta">${r.ephys}</td>`
+       + `<td class="num">${r.per1k === null ? '-' : r.per1k.toFixed(2)}</td>`
+       + `<td style="padding-right:12px"><span class="bar" style="width:${w}px"></span></td>`;
+    for (const c of D.archCols){
+      const v = val(r, c), bg = colorFor(v, m);
+      h += `<td><div class="cell${bg ? '' : ' z'}" `
+         + `style="${bg ? `background:${bg};color:${ink(bg)}` : ''}" `
+         + `data-r="${i}" data-c="${encodeURIComponent(c)}">${fmt(v)}</div></td>`;
+    }
+    h += "</tr>";
+  });
+  document.getElementById('grid').innerHTML = h + "</tbody>";
+
+  const R = ramp();
+  document.getElementById('legend').innerHTML =
+    `<span>low</span>` + [0,3,6,9,12].map(i =>
+      `<span class="sw" style="background:${R[i]}"></span>`).join('') +
+    `<span>high (log, max ${mode === 'count' ? m : m.toFixed(1)})</span>` +
+    `<span style="margin-left:14px"><span class="sw" style="background:var(--zero)"></span> zero</span>` +
+    `<span style="margin-left:14px"><span class="bar" style="width:22px"></span> pore candidates per 1k</span>`;
+
+  let t = "<table><thead><tr><th>species</th><th>clade</th><th>septation</th>"
+        + "<th>measured</th><th>proteins</th><th>pore</th><th>per 1k</th>"
+        + D.archCols.map(c => `<th>${D.short[c]}</th>`).join('')
+        + "</tr></thead><tbody>";
+  for (const r of D.rows){
+    t += `<tr><td class="sp">${r.species}</td><td>${r.clade}</td><td>${r.septation}</td>`
+       + `<td>${r.ephys}</td><td>${r.n_proteins || '-'}</td><td>${r.total}</td>`
+       + `<td>${r.per1k === null ? '-' : r.per1k.toFixed(2)}</td>`
+       + D.archCols.map(c => `<td>${r.counts[c] || 0}</td>`).join('') + "</tr>";
+  }
+  document.getElementById('tableview').innerHTML = t + "</tbody></table>";
+  document.getElementById('note').textContent = noteTxt;
+}
+
+document.addEventListener('mouseover', e => {
+  const el = e.target.closest('.cell'); if (!el) return;
+  const r = D.rows[+el.dataset.r], c = decodeURIComponent(el.dataset.c);
+  const n = r.counts[c] || 0;
+  const rate = r.n_proteins ? (1000 * n / r.n_proteins).toFixed(2) : '-';
+  tip.innerHTML = `<b>${r.species}</b><br>${c}<br>`
+    + `${n} protein${n === 1 ? '' : 's'} &middot; ${rate} per 1k<br>`
+    + `<span style="color:var(--text-secondary)">${r.clade} &middot; ${r.septation}`
+    + ` &middot; measured: ${r.ephys}</span>`;
+  tip.style.opacity = 1;
+});
+document.addEventListener('mousemove', e => {
+  if (tip.style.opacity !== '1') return;
+  const pad = 14, w = tip.offsetWidth, hh = tip.offsetHeight;
+  tip.style.left = Math.min(e.clientX + pad, innerWidth - w - 8) + 'px';
+  tip.style.top = Math.min(e.clientY + pad, innerHeight - hh - 8) + 'px';
+});
+document.addEventListener('mouseout', e => {
+  if (e.target.closest('.cell')) tip.style.opacity = 0;
+});
+
+function setMode(m){
+  mode = m;
+  document.getElementById('bCount').setAttribute('aria-pressed', m === 'count');
+  document.getElementById('bRate').setAttribute('aria-pressed', m === 'rate');
+  render();
+}
+document.getElementById('bCount').onclick = () => setMode('count');
+document.getElementById('bRate').onclick = () => setMode('rate');
+document.getElementById('bTable').onclick = e => {
+  showTable = !showTable;
+  document.getElementById('tableview').style.display = showTable ? 'block' : 'none';
+  e.currentTarget.setAttribute('aria-pressed', showTable);
+};
+document.getElementById('bTheme').onclick = () => {
+  const cur = document.documentElement.dataset.theme
+    || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  document.documentElement.dataset.theme = cur === 'dark' ? 'light' : 'dark';
+  render();
+};
+render();
+</script>
+</div></body></html>

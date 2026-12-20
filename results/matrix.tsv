@@ -1,0 +1,17 @@
+species	clade	lifestyle	septation	ephys_status	n_pore_proteins	CLC chloride channel/antiporter	CNG/HCN-like (6TM + cyclic-nucleotide binding)	Cav/Nav-fold (4x 6TM repeat) - Cch1 candidate	Mid1 stretch-activated regulatory subunit	OSCA/TMEM63 hyperosmolality-gated	P-type ATPase (proton/cation pump)	P2X ATP-gated	Trk/Ktr/HKT transporter	accessory/unclassified	aquaporin/MIP	mechanosensitive (MscS/MscL family)	mitochondrial calcium uniporter	mitochondrial porin (VDAC/Tom40)	single 6TM (Kv/TRP/CNG-like, tetramerising)	single pore-only domain (Kir-like)	tandem pore (K2P/TOK-like)
+Allomyces macrogynus	Blastocladiomycota	saprotroph	septate	membrane_pot	96	12	11	7	2	11	38	2	3	206	12	11	5	6	23	8	0
+Aspergillus nidulans	Ascomycota/Eurotiomycetes	saprotroph	septate	galvanotropism	16	3	0	1	1	5	16	0	3	95	5	3	1	2	1	0	0
+Batrachochytrium dendrobatidis	Chytridiomycota	pathogen	coenocytic	none	16	3	0	0	0	3	15	1	0	63	3	4	0	2	3	0	0
+Candida albicans	Ascomycota/Saccharomycetes	commensal/pathogen	pseudohyphal	galvanotropism	13	3	0	1	1	5	9	0	1	43	1	0	0	2	1	0	1
+Coprinopsis cinerea	Basidiomycota/Agaricomycetes	coprophilous	septate	none	20	2	0	1	1	6	10	0	2	127	2	4	1	2	2	0	2
+Cordyceps militaris	Ascomycota/Sordariomycetes	entomopathogen	septate	extracellular	19	3	0	1	1	5	19	0	2	86	4	3	1	2	3	0	1
+Gigaspora margarita	Mucoromycota/Glomeromycotina	arbuscular mycorrhizal	coenocytic	membrane_pot	129	5	0	2	1	5	22	6	0	109	5	2	0	4	104	1	0
+Gigaspora rosea	Mucoromycota/Glomeromycotina	arbuscular mycorrhizal	coenocytic	none	82	3	0	1	1	5	20	3	0	105	3	2	0	2	65	1	0
+Mucor lusitanicus	Mucoromycota/Mucoromycotina	saprotroph	coenocytic	galvanotropism	25	2	0	3	1	7	28	0	2	114	2	4	0	3	4	2	0
+Neurospora crassa	Ascomycota/Sordariomycetes	saprotroph	septate	intracellular	21	4	0	1	1	6	11	0	2	95	1	3	1	2	2	0	2
+Rhizophagus irregularis	Mucoromycota/Glomeromycotina	arbuscular mycorrhizal	coenocytic	channel_char	52	3	0	1	1	6	26	1	0	69	3	2	0	3	35	1	0
+Rhizopus delemar	Mucoromycota/Mucoromycotina	saprotroph	coenocytic	none	27	2	0	2	1	9	28	0	3	129	2	4	0	6	2	2	0
+Saccharomyces cerevisiae	Ascomycota/Saccharomycetes	yeast	pseudohyphal	channel_char	10	1	0	1	1	4	9	0	2	53	4	0	0	3	0	0	1
+Schizophyllum commune	Basidiomycota/Agaricomycetes	white rot	septate	extracellular	19	3	0	1	1	5	9	0	2	99	3	3	1	2	3	0	1
+Spizellomyces punctatus	Chytridiomycota	saprotroph	coenocytic	none	40	4	3	0	0	7	21	1	0	112	3	9	2	3	9	1	1
+Trichoderma harzianum	Ascomycota/Sordariomycetes	saprotroph/mycoparasite	septate	galvanotropism	20	3	0	1	1	5	17	0	1	184	8	3	1	2	4	0	1

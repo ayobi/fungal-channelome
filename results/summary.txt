@@ -1,0 +1,45 @@
+Candidate pore-forming proteins per species, grouped by what has
+actually been measured electrically.
+
+[channel_char]  n=2  mean=31.0  range=10-52
+      52  Rhizophagus irregularis
+      10  Saccharomyces cerevisiae
+
+[extracellular]  n=2  mean=19.0  range=19-19
+      19  Cordyceps militaris
+      19  Schizophyllum commune
+
+[galvanotropism]  n=4  mean=18.5  range=13-25
+      25  Mucor lusitanicus
+      20  Trichoderma harzianum
+      16  Aspergillus nidulans
+      13  Candida albicans
+
+[intracellular]  n=1  mean=21.0  range=21-21
+      21  Neurospora crassa
+
+[membrane_pot]  n=2  mean=112.5  range=96-129
+     129  Gigaspora margarita
+      96  Allomyces macrogynus
+
+[none]  n=5  mean=37.0  range=16-82
+      82  Gigaspora rosea
+      40  Spizellomyces punctatus
+      27  Rhizopus delemar
+      20  Coprinopsis cinerea
+      16  Batrachochytrium dendrobatidis
+
+Saccharomyces cerevisiae baseline: 10 candidate pore proteins.
+Prole & Taylor (2012) found three characterised cation channels in yeast
+(TOK1, Cch1, TrpY1). A profile scan counts candidates, not characterised
+channels, so expect a larger number here; what matters is the ratio
+between species, not the absolute count.
+
+CAVEATS, which belong in any figure legend:
+  1. Domain presence is a candidate, not a characterised channel.
+  2. Absence may be missing annotation, not missing biology. Check BUSCO
+     completeness before claiming a species lacks a family - AMF genomes in
+     particular vary a lot in gene-model quality.
+  3. Proxy species are marked in the manifest. O. olearius is not the
+     O. nidiformis that was recorded; Pholiota microspora is not
+     P. brunnescens; Mucor lusitanicus is not M. mucedo.

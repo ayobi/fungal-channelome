@@ -1,0 +1,17 @@
+species	n_proteins	n_pore	pore_per_1k	n_single_6TM	pct_single_6TM	n_multi_repeat	median_len_single	median_len_proteome	len_ratio	flag
+Allomyces macrogynus	19447	96	4.94	23	24	7	459	388	1.18	
+Aspergillus nidulans	10453	16	1.53	1	6	1	1096	414	2.65	
+Batrachochytrium dendrobatidis	8386	16	1.91	3	19	0	609	348	1.75	
+Candida albicans	6030	13	2.16	1	8	2	675	412	1.64	
+Coprinopsis cinerea	13356	20	1.50	2	10	3	632	376	1.68	
+Cordyceps militaris	9651	19	1.97	3	16	2	712	428	1.66	
+Gigaspora margarita	29544	129	4.37	104	81	2	1042	255	4.09	
+Gigaspora rosea	31247	82	2.62	65	79	1	352	223	1.58	
+Mucor lusitanicus	11532	25	2.17	4	16	3	1190	383	3.11	
+Neurospora crassa	10812	21	1.94	2	10	3	998	428	2.33	
+Rhizophagus irregularis	31153	52	1.67	35	67	1	1265	259	4.88	
+Rhizopus delemar	17459	27	1.55	2	7	2	506	256	1.98	
+Saccharomyces cerevisiae	6021	10	1.66	0	0	2	0	397	0.00	
+Schizophyllum commune	16193	19	1.17	3	16	2	259	344	0.75	
+Spizellomyces punctatus	9422	40	4.25	9	22	1	639	405	1.58	
+Trichoderma harzianum	14065	20	1.42	4	20	2	803	354	2.27	

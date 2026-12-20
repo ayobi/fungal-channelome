@@ -1,0 +1,48 @@
+# Fungal genomes for the channelome scan, keyed to the electrophysiology literature.
+#
+# ephys_status controls the central comparison. Values:
+#   intracellular   - action-potential-like spikes recorded with intracellular electrodes
+#   extracellular   - differential/proximity electrodes in colonised substrate or sporocarp
+#   galvanotropism  - growth reorientation in an applied field
+#   membrane_pot    - transmembrane potential or ion flux measured, no spiking claim
+#   channel_char    - an ion channel functionally characterised (usually in oocytes)
+#   none            - no electrical measurement published; included as comparison
+#
+# septation matters for whether a propagating signal has a continuous path:
+#   septate         - regular septa with regulated pores
+#   coenocytic      - no regular septa (AMF, most Mucoromycota)
+#   pseudohyphal    - yeast/dimorphic
+#
+# source: ncbi = scriptable via `datasets`; jgi = manual download, portal code given
+#
+# species	strain_or_portal	clade	lifestyle	septation	ephys_status	ephys_reference	source	notes
+Neurospora crassa	OR74A	Ascomycota/Sordariomycetes	saprotroph	septate	intracellular	Slayman Long Gradmann 1976; Gow 1988 transcellular currents	ncbi	best-characterised fungal electrophysiology; Ca transport knockouts exist (Eukaryot Cell 2012)
+Pleurotus ostreatus	PC15	Basidiomycota/Agaricomycetes	white rot	septate	intracellular	Olsson & Hansson 1995 Naturwissenschaften; Adamatzky many	jgi:PleosPC15_2	the workhorse of the extracellular spiking literature
+Armillaria gallica	Ar21-2	Basidiomycota/Agaricomycetes	white rot/pathogen	septate	intracellular	Olsson & Hansson 1995 (as A. bulbosa)	ncbi	A. bulbosa is a synonym of A. gallica
+Ganoderma lucidum	-	Basidiomycota/Agaricomycetes	white rot	septate	extracellular	Adamatzky fungal electronics; Ablonczy et al. 2026 MEA	ncbi	used for microelectrode-array and composite work
+Schizophyllum commune	H4-8	Basidiomycota/Agaricomycetes	white rot	septate	extracellular	Adamatzky 2022 R Soc Open Sci (most complex 'sentences')	ncbi	Zenodo 5790768 has the raw recordings
+Flammulina velutipes	KACC42780	Basidiomycota/Agaricomycetes	white rot	septate	extracellular	Adamatzky 2022 R Soc Open Sci	ncbi	-
+Cordyceps militaris	CM01	Ascomycota/Sordariomycetes	entomopathogen	septate	extracellular	Adamatzky 2022 R Soc Open Sci	ncbi	only Ascomycete in that four-species set
+Omphalotus olearius	VT-653.13	Basidiomycota/Agaricomycetes	white rot	septate	extracellular	Adamatzky 2022 recorded O. nidiformis (no genome)	jgi:Ompol1	PROXY: congener, not the recorded species. Flag in any figure.
+Coprinopsis cinerea	Okayama7/130	Basidiomycota/Agaricomycetes	coprophilous	septate	none	Schmieder et al. 2019 Curr Biol: propagating signals via specialised hyphae (imaging, not electrodes)	ncbi	the clean long-distance propagation result; no electrode claim
+Pholiota microspora	-	Basidiomycota/Agaricomycetes	white rot	septate	extracellular	Fukasawa et al. 2024 Sci Rep recorded P. brunnescens	ncbi	PROXY for P. brunnescens (nameko relative), 104-day recording + transfer entropy
+Laccaria bicolor	S238N-H82	Basidiomycota/Agaricomycetes	ectomycorrhizal	septate	extracellular	Fukasawa et al. fruit-body potentials	jgi:Lacbi2	ECM, and electrically recorded: rare combination
+Hebeloma cylindrosporum	h7	Basidiomycota/Agaricomycetes	ectomycorrhizal	septate	channel_char	Guerrero-Galan 2018 (3x TOK); Garcia 2020 PLoS ONE (HcSKC)	jgi:Hebcy2	the deepest genome-to-channel-to-symbiosis work in any mycorrhizal fungus
+Candida albicans	SC5314	Ascomycota/Saccharomycetes	commensal/pathogen	pseudohyphal	galvanotropism	Brand et al. 2007 Curr Biol (Cch1-dependent cathodal polarisation)	ncbi	galvanotropism genetically dissected
+Aspergillus nidulans	FGSC A4	Ascomycota/Eurotiomycetes	saprotroph	septate	galvanotropism	McGillivray & Gow 1986 J Gen Microbiol	ncbi	grows toward cathode (opposite of Neurospora)
+Trichoderma harzianum	-	Ascomycota/Sordariomycetes	saprotroph/mycoparasite	septate	galvanotropism	McGillivray & Gow 1986 (hyphae and branches opposite directions)	ncbi	-
+Mucor lusitanicus	MU402	Mucoromycota/Mucoromycotina	saprotroph	coenocytic	galvanotropism	McGillivray & Gow 1986 recorded M. mucedo	ncbi	PROXY for Mucor mucedo; coenocytic, cathode-directed
+Phycomyces blakesleeanus	NRRL1555	Mucoromycota/Mucoromycotina	saprotroph	coenocytic	membrane_pot	classical sporangiophore electrophysiology	jgi:Phybl2	coenocytic control for the septation axis
+Allomyces macrogynus	ATCC38327	Blastocladiomycota	saprotroph	septate	membrane_pot	Gow 1989 Biol Bull: the ONE species with OUTWARD apical current	ncbi	the exception case; if complement explains polarity, test it here
+Rhizophagus irregularis	DAOM197198	Mucoromycota/Glomeromycotina	arbuscular mycorrhizal	coenocytic	channel_char	Corratge-Faillie et al. RiSKC3 (Shaker-like, oocytes)	ncbi	only AMF channel functionally characterised
+Rhizophagus clarus	HR1	Mucoromycota/Glomeromycotina	arbuscular mycorrhizal	coenocytic	none	-	jgi:Rhicl1	Kobayashi et al. 2018
+Rhizophagus cerebriforme	DAOM227022	Mucoromycota/Glomeromycotina	arbuscular mycorrhizal	coenocytic	none	-	jgi:Rhice1	Morin et al. 2019
+Rhizophagus diaphanus	-	Mucoromycota/Glomeromycotina	arbuscular mycorrhizal	coenocytic	none	-	jgi:Rhidi1	Morin et al. 2019
+Gigaspora margarita	BEG34	Mucoromycota/Glomeromycotina	arbuscular mycorrhizal	coenocytic	membrane_pot	Ayling Smith & Smith 2000 (Vm ~-40mV); Ramos et al. 2008 H+ flux	ncbi	THE key species: AMF with real electrophysiology AND a genome
+Gigaspora rosea	DAOM194757	Mucoromycota/Glomeromycotina	arbuscular mycorrhizal	coenocytic	none	-	insdc:GCA_003550325.1	Morin et al. 2019; 568 Mb, 31243 genes; REPLICATION TEST for the G. margarita expansion
+Geosiphon pyriformis	-	Mucoromycota/Glomeromycotina	cyanobacterial symbiont	coenocytic	none	-	jgi:Geopyr1	Malar et al. 2021; the non-plant-symbiotic Glomeromycotinan
+Paraglomus occultum	DAOM240472	Mucoromycota/Glomeromycotina	arbuscular mycorrhizal	coenocytic	none	-	jgi:Parocc1	Malar et al. 2022; early-diverging AMF, compact 45 Mb genome
+Rhizopus delemar	RA99-880	Mucoromycota/Mucoromycotina	saprotroph	coenocytic	none	-	ncbi	saprotrophic sister-lineage control for the AMF comparison
+Saccharomyces cerevisiae	S288C	Ascomycota/Saccharomycetes	yeast	pseudohyphal	channel_char	TOK1, Cch1/Mid1, TrpY1 all characterised	ncbi	THE BASELINE. Prole & Taylor 2012: 3 cation channel homologues total.
+Batrachochytrium dendrobatidis	JAM81	Chytridiomycota	pathogen	coenocytic	none	-	ncbi	early-diverging outgroup
+Spizellomyces punctatus	DAOM BR117	Chytridiomycota	saprotroph	coenocytic	none	-	ncbi	early-diverging outgroup

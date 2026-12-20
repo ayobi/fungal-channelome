@@ -1,0 +1,9 @@
+subfamily	n_seqs	n_species	dominant_species	pct_dominant	consensus_filter	filter_column	pct_members_strict	pct_members_relaxed	mean_acidic	hmm_coverage	verdict
+Gigaspora_margarita__KAF0552643.1__0	69	2	Gigaspora margarita	98.6		-1	0.0	8.7	12.07	86.3	no K+ filter - not a K+-selective pore
+Rhizopus_delemar__XP_067527472.1__3	19	13	Allomyces macrogynus	21.1		-1	0.0	5.3	13.32	91.8	no K+ filter - not a K+-selective pore
+Saccharomyces_cerevisiae__NP_011733.3__2	17	13	Allomyces macrogynus	17.6		-1	0.0	17.6	13.71	94.9	no K+ filter - not a K+-selective pore
+Rhizophagus_irregularis__XP_065990981.1__0	17	1	Rhizophagus irregularis	100.0		-1	0.0	0.0	14.53	86.9	no K+ filter - not a K+-selective pore
+Allomyces_macrogynus__KNE62264.1__0	12	7	Allomyces macrogynus	33.3		-1	0.0	16.7	12.83	86.5	no K+ filter - not a K+-selective pore
+Mucor_lusitanicus__KAL0137766.1__1	11	9	Mucor lusitanicus	27.3		-1	0.0	9.1	17.55	93.0	no K+ filter - not a K+-selective pore
+Allomyces_macrogynus__KNE61755.1__0	8	5	Allomyces macrogynus	37.5	TTGYG	189	100.0	100.0	11.25	80.9	potassium-selective (Shaker/K2P-like)
+Spizellomyces_punctatus__XP_016607805.1__0	7	7	Allomyces macrogynus	14.3		-1	0.0	0.0	5.0	37.7	inconclusive - domains cover only 38% of the model, the filter region may be absent from these envelopes

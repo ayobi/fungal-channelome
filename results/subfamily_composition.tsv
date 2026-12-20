@@ -1,0 +1,49 @@
+subfamily	n_members	n_species	dominant_species	pct_dominant	breakdown
+Gigaspora_rosea__RIB01874.1__0	119	3	Gigaspora margarita	60	Gigaspora margarita:71; Gigaspora rosea:46; Rhizophagus irregularis:2
+Rhizophagus_irregularis__XP_065990981.1__0	19	2	Rhizophagus irregularis	89	Rhizophagus irregularis:17; Gigaspora rosea:2
+Rhizopus_delemar__XP_067527472.1__3	19	13	Allomyces macrogynus	21	Allomyces macrogynus:4; Mucor lusitanicus:3; Rhizopus delemar:2; Aspergillus nidulans:1; Candida albicans:1; Coprinopsis cinerea:1; Cordyceps militaris:1; Gigaspora margarita:1; Saccharomyces cerevisiae:1; Schizophyllum commune:1; Trichoderma harzianum:1; Neurospora crassa:1; Rhizophagus irregularis:1
+Mucor_lusitanicus__KAL0137458.1__2	17	12	Mucor lusitanicus	18	Mucor lusitanicus:3; Allomyces macrogynus:3; Rhizopus delemar:2; Coprinopsis cinerea:1; Cordyceps militaris:1; Gigaspora margarita:1; Saccharomyces cerevisiae:1; Schizophyllum commune:1; Trichoderma harzianum:1; Gigaspora rosea:1; Neurospora crassa:1; Rhizophagus irregularis:1
+Aspergillus_nidulans__XP_658772.1__0	14	11	Allomyces macrogynus	21	Allomyces macrogynus:3; Mucor lusitanicus:2; Aspergillus nidulans:1; Candida albicans:1; Cordyceps militaris:1; Gigaspora margarita:1; Rhizopus delemar:1; Saccharomyces cerevisiae:1; Trichoderma harzianum:1; Neurospora crassa:1; Rhizophagus irregularis:1
+Rhizophagus_irregularis__XP_025187611.2__0	14	3	Gigaspora rosea	71	Gigaspora rosea:10; Rhizophagus irregularis:3; Gigaspora margarita:1
+Schizophyllum_commune__XP_050199758.1__1	12	11	Mucor lusitanicus	17	Mucor lusitanicus:2; Schizophyllum commune:1; Aspergillus nidulans:1; Candida albicans:1; Coprinopsis cinerea:1; Cordyceps militaris:1; Gigaspora margarita:1; Trichoderma harzianum:1; Gigaspora rosea:1; Neurospora crassa:1; Rhizophagus irregularis:1
+Gigaspora_margarita__KAF0487694.1__0	9	7	Gigaspora margarita	22	Gigaspora margarita:2; Rhizophagus irregularis:2; Allomyces macrogynus:1; Coprinopsis cinerea:1; Rhizopus delemar:1; Schizophyllum commune:1; Mucor lusitanicus:1
+Rhizophagus_irregularis__XP_025187832.2__0	7	2	Rhizophagus irregularis	86	Rhizophagus irregularis:6; Gigaspora margarita:1
+Rhizophagus_irregularis__XP_025166018.1__0	7	6	Gigaspora margarita	29	Gigaspora margarita:2; Rhizophagus irregularis:1; Schizophyllum commune:1; Spizellomyces punctatus:1; Trichoderma harzianum:1; Gigaspora rosea:1
+Spizellomyces_punctatus__XP_016607805.1__0	7	7	Spizellomyces punctatus	14	Spizellomyces punctatus:1; Gigaspora margarita:1; Allomyces macrogynus:1; Batrachochytrium dendrobatidis:1; Rhizopus delemar:1; Schizophyllum commune:1; Mucor lusitanicus:1
+Allomyces_macrogynus__KNE62264.1__1	4	1	Allomyces macrogynus	100	Allomyces macrogynus:4
+Allomyces_macrogynus__KNE61755.1__0	4	3	Allomyces macrogynus	50	Allomyces macrogynus:2; Gigaspora margarita:1; Rhizophagus irregularis:1
+Allomyces_macrogynus__KNE57432.1__0	4	1	Allomyces macrogynus	100	Allomyces macrogynus:4
+Allomyces_macrogynus__KNE55683.1__0	4	1	Allomyces macrogynus	100	Allomyces macrogynus:4
+Cordyceps_militaris__XP_006669503.1__0	4	4	Cordyceps militaris	25	Cordyceps militaris:1; Aspergillus nidulans:1; Trichoderma harzianum:1; Neurospora crassa:1
+Allomyces_macrogynus__KNE62879.1__0	3	2	Allomyces macrogynus	67	Allomyces macrogynus:2; Spizellomyces punctatus:1
+Cordyceps_militaris__XP_006670881.1__0	3	3	Cordyceps militaris	33	Cordyceps militaris:1; Candida albicans:1; Trichoderma harzianum:1
+Rhizophagus_irregularis__XP_066005728.1__0	3	3	Rhizophagus irregularis	33	Rhizophagus irregularis:1; Gigaspora margarita:1; Gigaspora rosea:1
+Trichoderma_harzianum__XP_024773370.1__0	3	3	Trichoderma harzianum	33	Trichoderma harzianum:1; Cordyceps militaris:1; Neurospora crassa:1
+Allomyces_macrogynus__KNE68979.1__0	2	1	Allomyces macrogynus	100	Allomyces macrogynus:2
+Aspergillus_nidulans__XP_658772.1__2	2	2	Aspergillus nidulans	50	Aspergillus nidulans:1; Candida albicans:1
+Batrachochytrium_dendrobatidis__XP_006675213.1__0	2	2	Batrachochytrium dendrobatidis	50	Batrachochytrium dendrobatidis:1; Spizellomyces punctatus:1
+Coprinopsis_cinerea__XP_001838182.2__0	2	2	Coprinopsis cinerea	50	Coprinopsis cinerea:1; Schizophyllum commune:1
+Rhizopus_delemar__XP_067527472.1__0	2	2	Rhizopus delemar	50	Rhizopus delemar:1; Mucor lusitanicus:1
+Spizellomyces_punctatus__XP_016612282.1__0	2	2	Spizellomyces punctatus	50	Spizellomyces punctatus:1; Batrachochytrium dendrobatidis:1
+Spizellomyces_punctatus__XP_016605992.1__0	2	1	Spizellomyces punctatus	100	Spizellomyces punctatus:2
+Mucor_lusitanicus__KAL0137458.1__1	2	2	Mucor lusitanicus	50	Mucor lusitanicus:1; Rhizopus delemar:1
+Gigaspora_margarita__KAF0467433.1__0	1	1	Gigaspora margarita	100	Gigaspora margarita:1
+Allomyces_macrogynus__KNE62264.1__0	1	1	Allomyces macrogynus	100	Allomyces macrogynus:1
+Allomyces_macrogynus__KNE69476.1__2	1	1	Allomyces macrogynus	100	Allomyces macrogynus:1
+Allomyces_macrogynus__KNE73388.1__0	1	1	Allomyces macrogynus	100	Allomyces macrogynus:1
+Allomyces_macrogynus__KNE72400.1__0	1	1	Allomyces macrogynus	100	Allomyces macrogynus:1
+Allomyces_macrogynus__KNE71767.1__0	1	1	Allomyces macrogynus	100	Allomyces macrogynus:1
+Allomyces_macrogynus__KNE66175.1__0	1	1	Allomyces macrogynus	100	Allomyces macrogynus:1
+Allomyces_macrogynus__KNE69282.1__0	1	1	Allomyces macrogynus	100	Allomyces macrogynus:1
+Coprinopsis_cinerea__XP_001831298.2__0	1	1	Coprinopsis cinerea	100	Coprinopsis cinerea:1
+Rhizophagus_irregularis__XP_065993576.1__0	1	1	Rhizophagus irregularis	100	Rhizophagus irregularis:1
+Rhizopus_delemar__XP_067511095.1__1	1	1	Rhizopus delemar	100	Rhizopus delemar:1
+Saccharomyces_cerevisiae__NP_011733.3__1	1	1	Saccharomyces cerevisiae	100	Saccharomyces cerevisiae:1
+Spizellomyces_punctatus__XP_016607389.1__0	1	1	Spizellomyces punctatus	100	Spizellomyces punctatus:1
+Spizellomyces_punctatus__XP_016608055.1__0	1	1	Spizellomyces punctatus	100	Spizellomyces punctatus:1
+Spizellomyces_punctatus__XP_016607811.1__0	1	1	Spizellomyces punctatus	100	Spizellomyces punctatus:1
+Spizellomyces_punctatus__XP_016608315.1__0	1	1	Spizellomyces punctatus	100	Spizellomyces punctatus:1
+Spizellomyces_punctatus__XP_016613045.1__0	1	1	Spizellomyces punctatus	100	Spizellomyces punctatus:1
+Mucor_lusitanicus__KAL0145079.1__0	1	1	Mucor lusitanicus	100	Mucor lusitanicus:1
+Mucor_lusitanicus__KAL0145319.1__0	1	1	Mucor lusitanicus	100	Mucor lusitanicus:1
+Rhizophagus_irregularis__XP_025180716.2__0	1	1	Rhizophagus irregularis	100	Rhizophagus irregularis:1

@@ -1,0 +1,41 @@
+# Background control families for the expansion test.
+#
+# WHY THIS FILE EXISTS
+# A species can look channel-rich simply because its whole gene complement is
+# expanded. Gigaspora margarita has a very large, repeat-heavy genome, and if
+# EVERY ancient gene family is inflated ~2x there, channels being inflated ~2x
+# says nothing about channels. The channel result only means something if
+# channels are expanded MORE than the background rate.
+#
+# These are ancient, universal, well-modelled families that have nothing to do
+# with ion conduction. Same scan, same gathering thresholds, same per-1k
+# normalisation - so the ratio (channel rate / control rate) cancels out both
+# proteome inflation and genome-wide family expansion.
+#
+# Deliberately NOT included: reverse transcriptase and other transposon
+# domains. Gigaspora is TE-rich, so those would track repeat content rather
+# than gene-family expansion and would poison the control.
+#
+# No clan expansion here - a matched, fixed set is the point.
+#
+# name	role	clan_expand	note
+Pkinase	control	-	protein kinase catalytic domain
+RRM_1	control	-	RNA recognition motif
+WD40	control	-	WD40 repeat
+ABC_tran	control	-	ABC transporter ATPase domain
+p450	control	-	cytochrome P450
+MFS_1	control	-	major facilitator superfamily
+Sugar_tr	control	-	sugar transporter
+Helicase_C	control	-	helicase C-terminal
+DEAD	control	-	DEAD-box helicase
+AAA	control	-	AAA ATPase
+Ras	control	-	Ras family small GTPase
+zf-C2H2	control	-	C2H2 zinc finger
+adh_short	control	-	short-chain dehydrogenase/reductase
+Aldedh	control	-	aldehyde dehydrogenase
+Acetyltransf_1	control	-	GNAT acetyltransferase
+Peptidase_S8	control	-	subtilisin-like serine peptidase
+Thioredoxin	control	-	thioredoxin
+GST_N	control	-	glutathione S-transferase N-terminal
+Epimerase	control	-	NAD-dependent epimerase/dehydratase
+Methyltransf_11	control	-	SAM-dependent methyltransferase

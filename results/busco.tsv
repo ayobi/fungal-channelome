@@ -1,0 +1,17 @@
+species	complete_pct	duplicated_pct	fragmented_pct	missing_pct	n_proteins	median_len_proteome	n_pore	expansion_index
+Rhizopus delemar	80.1	18.1	9.0	10.9	17459	256	27	1.037
+Allomyces macrogynus	86.7	64.6	2.4	10.9	19447	388	96	2.710
+Batrachochytrium dendrobatidis	89.3	2.0	2.6	8.0	8386	348	16	1.058
+Gigaspora rosea	93.5	2.9	2.8	3.7	31247	223	82	1.263
+Gigaspora margarita	94.7	17.7	1.8	3.4	29544	255	129	2.371
+Rhizophagus irregularis	95.1	5.4	1.3	3.6	31153	259	52	0.963
+Candida albicans	95.4	0.8	1.1	3.6	6030	412	13	1.087
+Spizellomyces punctatus	95.6	3.8	0.9	3.4	9422	405	40	2.106
+Cordyceps militaris	95.8	0.5	0.5	3.7	9651	428	19	0.851
+Aspergillus nidulans	96.0	0.1	1.2	2.8	10453	414	16	0.613
+Coprinopsis cinerea	96.3	0.4	1.6	2.1	13356	376	20	0.960
+Saccharomyces cerevisiae	96.7	2.2	0.3	3.0	6021	397	10	0.813
+Mucor lusitanicus	97.2	12.0	0.5	2.2	11532	383	25	0.957
+Schizophyllum commune	98.5	1.6	0.8	0.7	16193	344	19	0.780
+Trichoderma harzianum	99.9	0.7	0.0	0.1	14065	354	20	0.617
+Neurospora crassa	100.0	8.6	0.0	0.0	10812	428	21	1.063

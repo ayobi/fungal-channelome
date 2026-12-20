@@ -1,0 +1,19 @@
+# Downloaded inputs - reproducible with `make pfam` and `make proteomes`
+work/
+
+# Large intermediates
+results/*.faa
+results/*.afa
+results/*.nwk
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# This one-time setup script
+repo-setup.sh
+
+# Editor and OS
+.DS_Store
+*.swp

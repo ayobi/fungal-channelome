@@ -1,0 +1,7 @@
+subfamily	n_tips	dominant_species	pct_dominant	split_size	f1	purity	completeness	nearest_species
+Gigaspora_margarita__KAF0552643.1__0	69	Gigaspora margarita	98.6	78	0.939	0.885	1.0	Rhizophagus irregularis:7;Gigaspora margarita:5
+Rhizopus_delemar__XP_067527472.1__3	19	Allomyces macrogynus	21.1	19	1.0	1.0	1.0	Allomyces macrogynus:5;Mucor lusitanicus:4;Rhizopus delemar:2;Rhizophagus irregularis:1
+Saccharomyces_cerevisiae__NP_011733.3__2	17	Allomyces macrogynus	17.6	19	0.944	0.895	1.0	Allomyces macrogynus:7;Mucor lusitanicus:2;Rhizopus delemar:1;Schizophyllum commune:1;Spizellomyces punctatus:1
+Rhizophagus_irregularis__XP_065990981.1__0	17	Rhizophagus irregularis	100.0	24	0.829	0.708	1.0	Rhizophagus irregularis:8;Gigaspora margarita:4
+Allomyces_macrogynus__KNE62264.1__0	12	Allomyces macrogynus	33.3	19	0.774	0.632	1.0	Mucor lusitanicus:3;Allomyces macrogynus:2;Trichoderma harzianum:1;Neurospora crassa:1;Rhizophagus irregularis:1;Aspergillus nidulans:1;Schizophyllum commune:1;Coprinopsis cinerea:1;Rhizopus delemar:1
+Mucor_lusitanicus__KAL0137766.1__1	11	Mucor lusitanicus	27.3	15	0.846	0.733	1.0	Allomyces macrogynus:5;Rhizopus delemar:2;Mucor lusitanicus:2;Gigaspora margarita:1;Candida albicans:1;Saccharomyces cerevisiae:1
