@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="246" viewBox="0 0 820 246">
+<defs><pattern id="merged" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#FFFFFF"/><line x1="0" y1="0" x2="0" y2="6" stroke="#6B7480" stroke-width="3"/></pattern></defs><rect width="820" height="246" fill="#FFFFFF"/>
+<text x="14.00" y="24.00" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="13" fill="#2B3137" text-anchor="start" font-weight="bold">Domain architecture of the radiated channel family</text>
+<text x="14.00" y="41.00" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="10.5" fill="#6B7480" text-anchor="start" font-weight="normal">segment lengths are medians, drawn to scale in residues</text>
+<rect x="200.00" y="76.00" width="123.14" height="26.00" fill="#1B6CA8" rx="3"/>
+<text x="261.57" y="93.00" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="10" fill="#FFFFFF" text-anchor="middle" font-weight="normal">240</text>
+<rect x="325.14" y="76.00" width="60.05" height="26.00" fill="#D97706" rx="3"/>
+<text x="355.16" y="93.00" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="10" fill="#FFFFFF" text-anchor="middle" font-weight="normal">119</text>
+<text x="190.00" y="93.00" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11" fill="#2B3137" text-anchor="end" font-weight="normal" font-style="italic">Gigaspora rosea</text>
+<rect x="200.00" y="132.00" width="370.81" height="26.00" fill="url(#merged)" rx="3" stroke="#6B7480" stroke-width="1"/>
+<rect x="370.61" y="137.00" width="29.60" height="16.00" fill="#FFFFFF" rx="3"/>
+<text x="385.41" y="149.00" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="10" fill="#2B3137" text-anchor="middle" font-weight="normal">715</text>
+<rect x="572.81" y="132.00" width="123.14" height="26.00" fill="#1B6CA8" rx="3"/>
+<text x="634.38" y="149.00" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="10" fill="#FFFFFF" text-anchor="middle" font-weight="normal">240</text>
+<rect x="697.95" y="132.00" width="60.05" height="26.00" fill="#D97706" rx="3"/>
+<text x="727.98" y="149.00" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="10" fill="#FFFFFF" text-anchor="middle" font-weight="normal">119</text>
+<text x="190.00" y="149.00" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11" fill="#2B3137" text-anchor="end" font-weight="normal" font-style="italic">Gigaspora margarita</text>
+<line x1="200.00" y1="176.00" x2="760.00" y2="176.00" stroke="#D7DBDF" stroke-width="1"/>
+<line x1="200.00" y1="176.00" x2="200.00" y2="180.00" stroke="#D7DBDF" stroke-width="1"/>
+<text x="200.00" y="192.00" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="9.5" fill="#6B7480" text-anchor="middle" font-weight="normal">0</text>
+<line x1="330.35" y1="176.00" x2="330.35" y2="180.00" stroke="#D7DBDF" stroke-width="1"/>
+<text x="330.35" y="192.00" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="9.5" fill="#6B7480" text-anchor="middle" font-weight="normal">250</text>
+<line x1="460.71" y1="176.00" x2="460.71" y2="180.00" stroke="#D7DBDF" stroke-width="1"/>
+<text x="460.71" y="192.00" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="9.5" fill="#6B7480" text-anchor="middle" font-weight="normal">500</text>
+<line x1="591.06" y1="176.00" x2="591.06" y2="180.00" stroke="#D7DBDF" stroke-width="1"/>
+<text x="591.06" y="192.00" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="9.5" fill="#6B7480" text-anchor="middle" font-weight="normal">750</text>
+<line x1="721.42" y1="176.00" x2="721.42" y2="180.00" stroke="#D7DBDF" stroke-width="1"/>
+<text x="721.42" y="192.00" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="9.5" fill="#6B7480" text-anchor="middle" font-weight="normal">1000</text>
+<rect x="200.00" y="196.00" width="10.00" height="10.00" fill="#1B6CA8" rx="2"/>
+<text x="216.00" y="205.00" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="10" fill="#6B7480" text-anchor="start" font-weight="normal">Ion_trans</text>
+<rect x="200.00" y="212.00" width="10.00" height="10.00" fill="#D97706" rx="2"/>
+<text x="216.00" y="221.00" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="10" fill="#6B7480" text-anchor="start" font-weight="normal">C-terminal domain, no Pfam match</text>
+<rect x="450.00" y="196.00" width="10.00" height="10.00" fill="url(#merged)" rx="2" stroke="#6B7480" stroke-width="1"/>
+<text x="466.00" y="205.00" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="10" fill="#6B7480" text-anchor="start" font-weight="normal">N-terminal region (merged gene model)</text>
+</svg>

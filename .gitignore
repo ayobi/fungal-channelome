@@ -17,3 +17,5 @@ repo-setup.sh
 # Editor and OS
 .DS_Store
 *.swp
+results.zip
+*.zip

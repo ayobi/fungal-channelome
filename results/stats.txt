@@ -1,0 +1,43 @@
+16 scored genomes
+
+[warn] Coprinopsis cinerea: ephys_status is 'none' but a reference is recorded:
+        Schmieder et al. 2019 Curr Biol: propagating signals via specialised hyphae (imaging, not electr
+        This species counts as not-recorded in every test below. If that is wrong, fix the manifest, not the statistics.
+
+  Dikarya median = 0.832
+
+====================================================================
+grouping: recorded
+  recorded     n= 5  median 1.063
+  not recorded n=11  median 0.963
+
+  recorded:     Allomyces macrogynus, Gigaspora margarita, Neurospora crassa, Cordyceps militaris, Schizophyllum commune
+  not recorded: Spizellomyces punctatus, Gigaspora rosea, Candida albicans, Batrachochytrium dendrobatidis, Rhizopus delemar, Rhizophagus irregularis, Coprinopsis cinerea, Mucor lusitanicus, Saccharomyces cerevisiae, Trichoderma harzianum, Aspergillus nidulans
+
+  difference of medians (recorded - not) = +0.100
+  permutation p = 0.4611   Cliff's delta = +0.273
+  excluding Allomyces macrogynus: p = 1.0000  delta = +0.091
+
+  Dikarya among recorded:     3/5
+  Dikarya among not recorded: 5/11
+  Fisher exact p = 1.0000
+
+  power to detect a 1.5x effect at n=5/11: 32%  (log-sd 0.44)
+
+====================================================================
+grouping: any-ephys
+  recorded     n=11  median 0.957
+  not recorded n= 5  median 1.058
+
+  recorded:     Allomyces macrogynus, Gigaspora margarita, Candida albicans, Neurospora crassa, Rhizophagus irregularis, Mucor lusitanicus, Cordyceps militaris, Saccharomyces cerevisiae, Schizophyllum commune, Trichoderma harzianum, Aspergillus nidulans
+  not recorded: Spizellomyces punctatus, Gigaspora rosea, Batrachochytrium dendrobatidis, Rhizopus delemar, Coprinopsis cinerea
+
+  difference of medians (recorded - not) = -0.101
+  permutation p = 0.4091   Cliff's delta = -0.382
+  excluding Allomyces macrogynus: p = 0.2046  delta = -0.520
+
+  Dikarya among recorded:     7/11
+  Dikarya among not recorded: 1/5
+  Fisher exact p = 0.2821
+
+  power to detect a 1.5x effect at n=11/5: 18%  (log-sd 0.44)

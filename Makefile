@@ -1,9 +1,11 @@
-PFAM_URL := https://ftp.ebi.ac.uk/pub/databases/Pfam/current_release
+# Pinned to a numbered release, not current_release: the scan is only
+# reproducible against the database it was actually run on.
+PFAM_URL := https://ftp.ebi.ac.uk/pub/databases/Pfam/releases/Pfam39.0
 WORK     := work
 RESULTS  := results
 CPUS     ?= 4
 
-.PHONY: all test pfam proteomes profiles scan summarize diagnose heatmap redundancy control phylogeny clades busco reference motifs annotate dark context rescan clean
+.PHONY: all test pfam proteomes profiles scan summarize diagnose heatmap redundancy control phylogeny clades busco reference motifs annotate dark context figures stats versions rescan clean
 
 all: summarize
 
@@ -179,6 +181,27 @@ heatmap: $(RESULTS)/matrix.tsv
 	  --matrix $(RESULTS)/matrix.tsv \
 	  --diagnosis $(RESULTS)/diagnosis.tsv \
 	  --out $(RESULTS)/heatmap.html
+
+## collect tool and database versions into results/versions.txt
+versions:
+	@mkdir -p $(RESULTS)
+	@WORK=$(WORK) RESULTS=$(RESULTS) bash bin/versions.sh
+
+## recompute the recorded-vs-not comparison reported in the paper
+stats: $(RESULTS)/expansion.tsv
+	python3 bin/stats.py \
+	  --expansion $(RESULTS)/expansion.tsv \
+	  --manifest config/species_manifest.tsv \
+	  --power | tee $(RESULTS)/stats.txt
+
+## draw the publication figures as vector SVG into results/figures
+figures: $(RESULTS)/expansion.tsv $(RESULTS)/subfamilies.tsv
+	python3 bin/figures.py \
+	  --expansion $(RESULTS)/expansion.tsv \
+	  --subfamilies $(RESULTS)/subfamilies.tsv \
+	  --busco $(RESULTS)/busco.tsv \
+	  --manifest config/species_manifest.tsv \
+	  --out-dir $(RESULTS)/figures
 
 ## force a fresh scan after changing config/channel_families.tsv
 rescan:
