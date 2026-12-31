@@ -7,7 +7,7 @@ MM    no
 CONS  yes
 CS    no
 MAP   yes
-DATE  Wed Dec 30 21:41:35 2026
+DATE  Wed Dec 30 22:13:37 2026
 COM   [1] bin/cterm_domain.py --fasta results/dark_cluster_1.faa --hmm results/cterm_domain.hmm
 NSEQ  65
 EFFN  2.304993

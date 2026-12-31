@@ -1,0 +1,9 @@
+65 members, windows of 21 residues
+
+  the member searched with InterProScan, KAF0541196.1
+  last 21 of its 119 residues: EDPILKELEDLKKLIEELKNK, p = 0.0036
+
+  window    members with p < 0.05
+  last      27 of 65
+  middle    7 of 65
+  first     0 of 65

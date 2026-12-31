@@ -1,0 +1,135 @@
+
+====================================================================
+cluster 1: 65 distinct regions in 65 proteins, 3 species
+    Gigaspora_margarita: 38
+    Gigaspora_rosea: 25
+    Rhizophagus_irregularis: 2
+  position of the segment midpoint:
+    C-terminal third      65/65
+  relative position median 0.94 (range 0.77-0.97)
+  proteins carrying more than one segment of this cluster: 0/65
+  -> one copy per protein, 100% in the C-terminal third, positions spanning 0.20 of protein length.
+     Consistent with a domain at a fixed position.
+
+====================================================================
+cluster 2: 28 distinct regions in 28 proteins, 2 species
+    Gigaspora_margarita: 25
+    Gigaspora_rosea: 3
+  position of the segment midpoint:
+    N-terminal third      18/28
+    middle third          10/28
+  relative position median 0.33 (range 0.26-0.39)
+  proteins carrying more than one segment of this cluster: 0/28
+  -> one copy per protein, but position varies (spread 0.13 of protein length). Not a fixed-position domain on this evidence.
+
+====================================================================
+cluster 3: 26 distinct regions in 26 proteins, 2 species
+    Gigaspora_margarita: 19
+    Gigaspora_rosea: 7
+  position of the segment midpoint:
+    N-terminal third      14/26
+    middle third          12/26
+  relative position median 0.33 (range 0.30-0.37)
+  proteins carrying more than one segment of this cluster: 0/26
+  -> one copy per protein, but position varies (spread 0.07 of protein length). Not a fixed-position domain on this evidence.
+
+====================================================================
+cluster 4: 17 distinct regions in 17 proteins, 2 species
+    Gigaspora_margarita: 12
+    Gigaspora_rosea: 5
+  position of the segment midpoint:
+    C-terminal third      17/17
+  relative position median 0.94 (range 0.77-0.96)
+  proteins carrying more than one segment of this cluster: 0/17
+  -> one copy per protein, 100% in the C-terminal third, positions spanning 0.18 of protein length.
+     Consistent with a domain at a fixed position.
+
+====================================================================
+cluster 5: 9 distinct regions in 9 proteins, 8 species
+  (6 duplicate listing(s) dropped: proteins belonging to two repeat-position subfamilies)
+    Gigaspora_margarita: 2
+    Rhizophagus_irregularis: 1
+    Coprinopsis_cinerea: 1
+    Schizophyllum_commune: 1
+    Trichoderma_harzianum: 1
+    Aspergillus_nidulans: 1
+    Cordyceps_militaris: 1
+    Neurospora_crassa: 1
+  position of the segment midpoint:
+    C-terminal third       9/9
+  relative position median 0.92 (range 0.90-0.92)
+  proteins carrying more than one segment of this cluster: 0/9
+  -> one copy per protein, 100% in the C-terminal third, positions spanning 0.02 of protein length.
+     Consistent with a domain at a fixed position.
+
+====================================================================
+proteins carrying segments of more than one cluster, N to C order:
+    cluster 3 then cluster 1: 18 proteins
+    cluster 2 then cluster 4: 13 proteins
+    cluster 2 then cluster 1: 8 proteins
+
+====================================================================
+is the region confined to the channel family, or genome-wide?
+
+  (cluster 1 is from Gigaspora_margarita; searching Gigaspora_rosea)
+
+  cluster 1 vs the whole Gigaspora_rosea proteome (31247 proteins)
+    cross-species search: no self-recovery control applies
+    (control is underpowered at 0 source protein(s) for this species)
+    proteins hit: 86
+      in this cluster's own subfamily: 25
+      other proteins with a channel domain: 19
+      no channel domain at all: 42  (0.13% of the proteome)
+    -> 42 non-channel protein(s), 0.13% of the proteome. Too few for a repeat
+       element; this is a domain family somewhat wider than the channel clade.
+       strongest non-channel hits: RIB21473.1, RIB24720.1, RIB28348.1, RIB00479.1, RIB02326.1
+
+  (cluster 2 is from Gigaspora_margarita; searching Gigaspora_rosea)
+
+  cluster 2 vs the whole Gigaspora_rosea proteome (31247 proteins)
+    cross-species search: no self-recovery control applies
+    (control is underpowered at 0 source protein(s) for this species)
+    proteins hit: 25
+      in this cluster's own subfamily: 3
+      other proteins with a channel domain: 1
+      no channel domain at all: 21  (0.07% of the proteome)
+    -> 21 non-channel protein(s), 0.07% of the proteome. Too few for a repeat
+       element; this is a domain family somewhat wider than the channel clade.
+       strongest non-channel hits: RIB05665.1, RIB20465.1, RIB19854.1, RIB04599.1, RIB19866.1
+
+  (cluster 3 is from Gigaspora_margarita; searching Gigaspora_rosea)
+
+  cluster 3 vs the whole Gigaspora_rosea proteome (31247 proteins)
+    cross-species search: no self-recovery control applies
+    (control is underpowered at 0 source protein(s) for this species)
+    proteins hit: 29
+      in this cluster's own subfamily: 7
+      other proteins with a channel domain: 3
+      no channel domain at all: 19  (0.06% of the proteome)
+    -> 19 non-channel protein(s), 0.06% of the proteome. Too few for a repeat
+       element; this is a domain family somewhat wider than the channel clade.
+       strongest non-channel hits: RIB11418.1, RIB30736.1, RIB19685.1, RIB06366.1, RIB30082.1
+
+  (cluster 4 is from Gigaspora_margarita; searching Gigaspora_rosea)
+
+  cluster 4 vs the whole Gigaspora_rosea proteome (31247 proteins)
+    cross-species search: no self-recovery control applies
+    (control is underpowered at 0 source protein(s) for this species)
+    proteins hit: 72
+      in this cluster's own subfamily: 5
+      other proteins with a channel domain: 34
+      no channel domain at all: 33  (0.11% of the proteome)
+    -> 33 non-channel protein(s), 0.11% of the proteome. Too few for a repeat
+       element; this is a domain family somewhat wider than the channel clade.
+       strongest non-channel hits: RIB20464.1, RIB20471.1, RIB19860.1, RIB02326.1, RIB01347.1
+
+  (cluster 5 is from Gigaspora_margarita; searching Gigaspora_rosea)
+
+  cluster 5 vs the whole Gigaspora_rosea proteome (31247 proteins)
+    cross-species search: no self-recovery control applies
+    (control is underpowered at 0 source protein(s) for this species)
+    proteins hit: 0
+      in this cluster's own subfamily: 0
+      other proteins with a channel domain: 0
+      no channel domain at all: 0  (0.00% of the proteome)
+    -> found only in channel proteins. The region belongs to the channel families and nothing else.

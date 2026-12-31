@@ -1,0 +1,126 @@
+
+======================================================================
+subfamily Gigaspora_rosea__RIB01874.1__0
+  119 tips, 3 species, 60% Gigaspora margarita
+  best split in tree: 134 tips, F1 0.94 (purity 0.89, completeness 1.00)
+  -> essentially monophyletic: a real clade, not a clustering artifact
+  inside that split but not in the subfamily: Gigaspora rosea x10, Rhizophagus irregularis x4, Gigaspora margarita x1
+  nearest tips outside the subfamily:
+      0.070  Gigaspora rosea                  Gigaspora_rosea__RIB05666.1__0
+      0.079  Gigaspora rosea                  Gigaspora_rosea__RIB06367.1__0
+      0.079  Gigaspora rosea                  Gigaspora_rosea__RIB06365.1__0
+      0.175  Gigaspora rosea                  Gigaspora_rosea__RIB14471.1__0
+      0.236  Gigaspora rosea                  Gigaspora_rosea__RIB24244.1__0
+      0.310  Gigaspora rosea                  Gigaspora_rosea__RIB15874.1__0
+      0.622  Gigaspora rosea                  Gigaspora_rosea__RIB19856.1__0
+      0.835  Gigaspora rosea                  Gigaspora_rosea__RIB28676.1__0
+      0.870  Gigaspora rosea                  Gigaspora_rosea__RIB28680.1__0
+      0.974  Rhizophagus irregularis          Rhizophagus_irregularis__XP_025187611.2__0
+      1.117  Rhizophagus irregularis          Rhizophagus_irregularis__XP_065998639.1__0
+      1.228  Rhizophagus irregularis          Rhizophagus_irregularis__XP_065993576.1__0
+  nearest-neighbour species: Gigaspora rosea x9, Rhizophagus irregularis x3
+
+======================================================================
+subfamily Rhizopus_delemar__XP_067527472.1__3
+  19 tips, 13 species, 21% Allomyces macrogynus
+  best split in tree: 19 tips, F1 1.00 (purity 1.00, completeness 1.00)
+  -> essentially monophyletic: a real clade, not a clustering artifact
+  nearest tips outside the subfamily:
+      3.604  Rhizopus delemar                 Rhizopus_delemar__XP_067527472.1__1
+      3.664  Rhizopus delemar                 Rhizopus_delemar__XP_067511095.1__1
+      3.725  Mucor lusitanicus                Mucor_lusitanicus__KAL0137821.1__1
+      3.735  Mucor lusitanicus                Mucor_lusitanicus__KAL0137458.1__1
+      3.801  Allomyces macrogynus             Allomyces_macrogynus__KNE62264.1__2
+      3.806  Allomyces macrogynus             Allomyces_macrogynus__KNE73388.1__0
+      3.821  Mucor lusitanicus                Mucor_lusitanicus__KAL0137766.1__1
+      3.828  Rhizophagus irregularis          Rhizophagus_irregularis__XP_065993938.1__1
+      3.901  Allomyces macrogynus             Allomyces_macrogynus__KNE71767.1__0
+      3.955  Allomyces macrogynus             Allomyces_macrogynus__KNE57432.1__0
+      3.958  Mucor lusitanicus                Mucor_lusitanicus__KAL0137821.1__0
+      3.963  Mucor lusitanicus                Mucor_lusitanicus__KAL0140682.1__0
+  nearest-neighbour species: Mucor lusitanicus x5, Allomyces macrogynus x4, Rhizopus delemar x2, Rhizophagus irregularis x1
+
+======================================================================
+subfamily Rhizophagus_irregularis__XP_065990981.1__0
+  19 tips, 2 species, 89% Rhizophagus irregularis
+  best split in tree: 26 tips, F1 0.84 (purity 0.73, completeness 1.00)
+  -> mostly one clade with some spillover
+  inside that split but not in the subfamily: Rhizophagus irregularis x6, Gigaspora margarita x1
+  nearest tips outside the subfamily:
+      0.663  Gigaspora margarita              Gigaspora_margarita__KAF0448101.1__0
+      1.019  Rhizophagus irregularis          Rhizophagus_irregularis__XP_025173501.2__0
+      1.152  Rhizophagus irregularis          Rhizophagus_irregularis__XP_066002913.1__0
+      1.163  Rhizophagus irregularis          Rhizophagus_irregularis__XP_025187832.2__0
+      1.210  Rhizophagus irregularis          Rhizophagus_irregularis__XP_065997784.1__0
+      1.253  Rhizophagus irregularis          Rhizophagus_irregularis__XP_025176009.2__0
+      1.300  Rhizophagus irregularis          Rhizophagus_irregularis__XP_025174594.1__0
+      3.338  Gigaspora rosea                  Gigaspora_rosea__RIB00253.1__0
+      3.353  Gigaspora margarita              Gigaspora_margarita__KAF0511894.1__0
+      3.494  Rhizophagus irregularis          Rhizophagus_irregularis__XP_025180716.2__0
+      3.522  Gigaspora rosea                  Gigaspora_rosea__RIB18812.1__0
+      3.563  Gigaspora margarita              Gigaspora_margarita__KAF0562121.1__0
+  nearest-neighbour species: Rhizophagus irregularis x7, Gigaspora margarita x3, Gigaspora rosea x2
+
+======================================================================
+subfamily Mucor_lusitanicus__KAL0137458.1__2
+  17 tips, 12 species, 18% Mucor lusitanicus
+  best split in tree: 20 tips, F1 0.92 (purity 0.85, completeness 1.00)
+  -> essentially monophyletic: a real clade, not a clustering artifact
+  inside that split but not in the subfamily: Allomyces macrogynus x1, Aspergillus nidulans x1, Candida albicans x1
+  nearest tips outside the subfamily:
+      0.090  Allomyces macrogynus             Allomyces_macrogynus__KNE69476.1__2
+      0.708  Aspergillus nidulans             Aspergillus_nidulans__XP_658772.1__2
+      0.844  Candida albicans                 Candida_albicans__XP_718121.1__2
+      3.328  Allomyces macrogynus             Allomyces_macrogynus__KNE73388.1__0
+      3.369  Mucor lusitanicus                Mucor_lusitanicus__KAL0140682.1__0
+      3.423  Allomyces macrogynus             Allomyces_macrogynus__KNE71767.1__0
+      3.455  Rhizopus delemar                 Rhizopus_delemar__XP_067511411.1__0
+      3.477  Allomyces macrogynus             Allomyces_macrogynus__KNE57432.1__0
+      3.515  Allomyces macrogynus             Allomyces_macrogynus__KNE72400.1__0
+      3.515  Allomyces macrogynus             Allomyces_macrogynus__KNE67881.1__0
+      3.562  Allomyces macrogynus             Allomyces_macrogynus__KNE66175.1__0
+      3.595  Spizellomyces punctatus          Spizellomyces_punctatus__XP_016607805.1__0
+  nearest-neighbour species: Allomyces macrogynus x7, Aspergillus nidulans x1, Candida albicans x1, Mucor lusitanicus x1, Rhizopus delemar x1, Spizellomyces punctatus x1
+
+======================================================================
+subfamily Rhizophagus_irregularis__XP_025187611.2__0
+  14 tips, 3 species, 71% Gigaspora rosea
+  best split in tree: 2 tips, F1 0.25 (purity 1.00, completeness 0.14)
+  -> scattered across the tree: treat the subfamily call with caution
+  nearest tips outside the subfamily:
+      0.070  Gigaspora margarita              Gigaspora_margarita__KAF0384962.1__0
+      0.079  Gigaspora margarita              Gigaspora_margarita__KAF0511006.1__0
+      0.175  Gigaspora margarita              Gigaspora_margarita__KAF0529923.1__0
+      0.182  Gigaspora rosea                  Gigaspora_rosea__RIB06368.1__0
+      0.236  Gigaspora margarita              Gigaspora_margarita__KAF0444820.1__0
+      0.269  Gigaspora margarita              Gigaspora_margarita__KAF0517965.1__0
+      0.310  Gigaspora margarita              Gigaspora_margarita__KAF0492527.1__0
+      0.416  Gigaspora margarita              Gigaspora_margarita__KAF0461569.1__0
+      0.506  Gigaspora margarita              Gigaspora_margarita__KAF0535898.1__0
+      0.550  Gigaspora margarita              Gigaspora_margarita__KAF0459573.1__0
+      0.585  Gigaspora margarita              Gigaspora_margarita__KAF0536658.1__0
+      0.592  Rhizophagus irregularis          Rhizophagus_irregularis__XP_065993576.1__0
+  nearest-neighbour species: Gigaspora margarita x10, Gigaspora rosea x1, Rhizophagus irregularis x1
+
+======================================================================
+subfamily Aspergillus_nidulans__XP_658772.1__0
+  14 tips, 11 species, 21% Allomyces macrogynus
+  best split in tree: 19 tips, F1 0.85 (purity 0.74, completeness 1.00)
+  -> mostly one clade with some spillover
+  inside that split but not in the subfamily: Allomyces macrogynus x1, Coprinopsis cinerea x1, Mucor lusitanicus x1, Rhizopus delemar x1, Schizophyllum commune x1
+  nearest tips outside the subfamily:
+      1.536  Allomyces macrogynus             Allomyces_macrogynus__KNE62264.1__0
+      1.565  Rhizopus delemar                 Rhizopus_delemar__XP_067527472.1__0
+      1.669  Schizophyllum commune            Schizophyllum_commune__XP_050199758.1__0
+      1.775  Coprinopsis cinerea              Coprinopsis_cinerea__XP_001838182.2__0
+      2.080  Mucor lusitanicus                Mucor_lusitanicus__KAL0137458.1__0
+      3.835  Allomyces macrogynus             Allomyces_macrogynus__KNE62264.1__2
+      3.840  Allomyces macrogynus             Allomyces_macrogynus__KNE73388.1__0
+      3.890  Rhizopus delemar                 Rhizopus_delemar__XP_067527472.1__1
+      3.935  Allomyces macrogynus             Allomyces_macrogynus__KNE71767.1__0
+      3.950  Rhizopus delemar                 Rhizopus_delemar__XP_067511095.1__1
+      3.958  Mucor lusitanicus                Mucor_lusitanicus__KAL0137458.1__3
+      3.977  Mucor lusitanicus                Mucor_lusitanicus__KAL0137821.1__3
+  nearest-neighbour species: Allomyces macrogynus x4, Rhizopus delemar x3, Mucor lusitanicus x3, Schizophyllum commune x1, Coprinopsis cinerea x1
+
+wrote results/clades.tsv

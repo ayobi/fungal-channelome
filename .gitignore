@@ -5,8 +5,10 @@ work/
 results/*.faa
 results/*.afa
 results/*.nwk
-# ...except the cluster sequences, which are part of the deposit
-!results/dark_cluster_*.faa
+# ...except the files that are part of the deposit
+!results/dark_*.faa
+!results/domains.afa
+!results/domains.nwk
 
 # Python
 __pycache__/

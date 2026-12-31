@@ -1,0 +1,120 @@
+species	protein	length	annotated	n_term	c_term	n_cluster
+Gigaspora_margarita	KAF0431419.1	1279	232	910	137	3
+Gigaspora_margarita	KAF0493216.1	1229	271	850	108	25
+Gigaspora_margarita	KAF0519098.1	1187	266	850	71	7
+Gigaspora_margarita	KAF0454745.1	1105	239	834	0	7
+Gigaspora_margarita	KAF0495858.1	1197	272	815	110	2
+Gigaspora_margarita	KAF0512893.1	1171	256	810	105	25
+Gigaspora_margarita	KAF0536477.1	1153	215	810	128	14
+Gigaspora_margarita	KAF0556440.1	1176	237	801	138	7
+Gigaspora_margarita	KAF0384962.1	1147	244	800	103	2
+Gigaspora_margarita	KAF0492527.1	1183	273	796	114	2
+Gigaspora_margarita	KAF0562121.1	1045	236	796	0	14
+Gigaspora_margarita	KAF0558433.1	1172	274	794	104	2
+Gigaspora_margarita	KAF0520415.1	1216	274	792	150	2
+Gigaspora_margarita	KAF0464570.1	1139	273	789	77	7
+Gigaspora_margarita	KAF0562006.1	1161	239	789	133	7
+Gigaspora_margarita	KAF0548144.1	1209	272	785	152	53
+Gigaspora_margarita	KAF0459332.1	1118	246	782	90	7
+Gigaspora_margarita	KAF0540706.1	1006	225	781	0	2
+Gigaspora_margarita	KAF0448580.1	1182	277	774	131	2
+Gigaspora_margarita	KAF0507084.1	1051	260	774	0	3
+Gigaspora_margarita	KAF0511894.1	1103	273	752	78	51
+Gigaspora_margarita	KAF0541193.1	1155	272	748	135	3
+Gigaspora_margarita	KAF0541196.1	1140	273	748	119	3
+Gigaspora_margarita	KAF0517965.1	1144	243	747	154	3
+Gigaspora_margarita	KAF0464946.1	1122	275	742	105	2
+Gigaspora_margarita	KAF0363845.1	1080	234	740	106	3
+Gigaspora_margarita	KAF0552643.1	957	218	738	0	54
+Gigaspora_margarita	KAF0461569.1	993	233	728	0	3
+Gigaspora_margarita	KAF0444820.1	1170	274	727	169	2
+Gigaspora_margarita	KAF0511006.1	1092	236	727	129	3
+Gigaspora_margarita	KAF0383399.1	1072	233	726	113	3
+Gigaspora_margarita	KAF0496479.1	939	190	725	0	2
+Gigaspora_margarita	KAF0431422.1	1005	268	720	0	3
+Gigaspora_margarita	KAF0449992.1	1102	263	717	122	2
+Gigaspora_margarita	KAF0333071.1	1086	272	715	99	3
+Gigaspora_margarita	KAF0459573.1	1095	223	715	157	2
+Gigaspora_margarita	KAF0459575.1	949	234	715	0	2
+Gigaspora_margarita	KAF0562004.1	1068	237	713	118	7
+Gigaspora_margarita	KAF0425682.1	1068	249	712	107	14
+Gigaspora_margarita	KAF0431421.1	1040	199	712	129	3
+Gigaspora_margarita	KAF0536923.1	1065	234	711	120	3
+Gigaspora_margarita	KAF0412146.1	1047	231	706	110	3
+Gigaspora_margarita	KAF0543990.1	1008	274	701	0	2
+Gigaspora_margarita	KAF0536658.1	1095	264	700	131	2
+Gigaspora_margarita	KAF0558233.1	1094	274	698	122	2
+Gigaspora_margarita	KAF0548417.1	1020	271	674	75	31
+Gigaspora_margarita	KAF0449993.1	1068	275	672	121	2
+Gigaspora_margarita	KAF0452876.1	1038	258	654	126	3
+Gigaspora_margarita	KAF0408463.1	829	176	652	0	50
+Gigaspora_margarita	KAF0529923.1	1016	273	642	101	2
+Gigaspora_margarita	KAF0541200.1	1032	272	639	121	3
+Gigaspora_margarita	KAF0559045.1	1029	277	625	127	2
+Gigaspora_margarita	KAF0388236.1	996	255	616	125	2
+Gigaspora_margarita	KAF0510999.1	978	272	607	99	3
+Gigaspora_margarita	KAF0561206.1	910	201	592	117	2
+Gigaspora_margarita	KAF0541197.1	977	272	582	123	3
+Gigaspora_margarita	KAF0476370.1	817	236	580	0	2
+Gigaspora_margarita	KAF0452877.1	932	230	579	123	3
+Gigaspora_margarita	KAF0558406.1	930	276	511	143	2
+Gigaspora_margarita	KAF0488815.1	863	274	465	124	2
+Gigaspora_margarita	KAF0522451.1	829	273	430	126	2
+Gigaspora_margarita	KAF0411573.1	758	230	402	126	33
+Gigaspora_margarita	KAF0388240.1	412	234	173	0	32
+Gigaspora_margarita	KAF0554414.1	558	273	165	120	18
+Gigaspora_margarita	KAF0535898.1	234	157	65	0	52
+Gigaspora_margarita	KAF0412139.1	405	188	0	159	
+Gigaspora_margarita	KAF0427529.1	357	245	0	112	
+Gigaspora_margarita	KAF0431414.1	408	208	0	143	
+Gigaspora_margarita	KAF0438402.1	326	175	0	150	
+Gigaspora_margarita	KAF0509354.1	458	260	0	144	
+Gigaspora_margarita	KAF0554422.1	349	225	0	123	
+Gigaspora_rosea	RIB15361.1	1220	279	851	90	7
+Gigaspora_rosea	RIB14130.1	1293	266	825	202	34
+Gigaspora_rosea	RIB29536.1	1170	256	809	105	25
+Gigaspora_rosea	RIB08594.1	1197	275	799	123	2
+Gigaspora_rosea	RIB24236.1	1153	236	786	131	14
+Gigaspora_rosea	RIB14678.1	1162	270	774	118	3
+Gigaspora_rosea	RIB28445.1	1087	236	770	81	14
+Gigaspora_rosea	RIB30287.1	1125	239	767	119	7
+Gigaspora_rosea	RIB22051.1	1083	231	757	95	7
+Gigaspora_rosea	RIB11420.1	1144	272	745	127	3
+Gigaspora_rosea	RIB11421.1	1134	272	743	119	3
+Gigaspora_rosea	RIB18812.1	1023	276	730	0	3
+Gigaspora_rosea	RIB06368.1	1130	261	729	140	3
+Gigaspora_rosea	RIB18380.1	1067	250	704	113	3
+Gigaspora_rosea	RIB16597.1	1044	206	692	146	2
+Gigaspora_rosea	RIB13669.1	921	240	642	0	31
+Gigaspora_rosea	RIB01874.1	941	232	615	94	7
+Gigaspora_rosea	RIB30203.1	956	234	612	110	3
+Gigaspora_rosea	RIB12777.1	652	240	372	0	2
+Gigaspora_rosea	RIB28867.1	644	221	321	102	18
+Gigaspora_rosea	RIB28864.1	535	234	269	0	18
+Gigaspora_rosea	RIB25773.1	536	224	246	66	32
+Gigaspora_rosea	RIB27387.1	501	234	234	0	33
+Gigaspora_rosea	RIB00606.1	609	272	212	125	18
+Gigaspora_rosea	RIA99945.1	233	129	0	104	
+Gigaspora_rosea	RIB00253.1	254	174	0	78	
+Gigaspora_rosea	RIB00292.1	352	234	0	117	
+Gigaspora_rosea	RIB00418.1	253	220	0	0	
+Gigaspora_rosea	RIB02327.1	424	274	0	137	
+Gigaspora_rosea	RIB06797.1	324	257	0	0	
+Gigaspora_rosea	RIB09707.1	265	185	0	79	
+Gigaspora_rosea	RIB11417.1	313	180	0	130	
+Gigaspora_rosea	RIB15824.1	219	183	0	0	
+Gigaspora_rosea	RIB15921.1	214	212	0	0	
+Gigaspora_rosea	RIB16594.1	396	214	0	182	
+Gigaspora_rosea	RIB19437.1	285	232	0	0	
+Gigaspora_rosea	RIB19686.1	298	241	0	0	
+Gigaspora_rosea	RIB19864.1	272	224	0	0	
+Gigaspora_rosea	RIB21701.1	305	223	0	82	
+Gigaspora_rosea	RIB22914.1	452	274	0	125	
+Gigaspora_rosea	RIB23054.1	183	174	0	0	
+Gigaspora_rosea	RIB23073.1	187	181	0	0	
+Gigaspora_rosea	RIB23558.1	336	262	0	68	
+Gigaspora_rosea	RIB27034.1	286	254	0	0	
+Gigaspora_rosea	RIB28367.1	289	160	0	128	
+Gigaspora_rosea	RIB30614.1	274	203	0	69	
+Rhizophagus_irregularis	XP_025186520.2	1233	275	822	136	34
+Rhizophagus_irregularis	XP_065995806.1	1023	160	677	186	55

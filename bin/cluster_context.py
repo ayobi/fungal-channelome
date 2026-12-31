@@ -424,7 +424,9 @@ def main():
         # another's proteome. The decisive use: take the long N-terminal regions
         # of Gigaspora margarita channel proteins and look for them in Gigaspora
         # rosea. If they turn up there as STANDALONE proteins rather than fused
-        # to a channel, the fusion in G. margarita is a merged gene model.
+        # to a channel, the fusion in G. margarita may be a merged gene model.
+        # One cluster is only part of that region, though: the full count, over
+        # all clusters and both species, is in bin/family_architecture.py.
         species = args.against or home
         if args.against:
             print(f"\n  (cluster {cid} is from {home}; searching {species})")

@@ -1,0 +1,92 @@
+annotating 6 subfamilies against all of Pfam-A
+  Gigaspora_rosea__RIB01874.1__0  (119 tips)
+  Rhizopus_delemar__XP_067527472.1__3  (19 tips)
+  Rhizophagus_irregularis__XP_065990981.1__0  (19 tips)
+  Mucor_lusitanicus__KAL0137458.1__2  (17 tips)
+  Rhizophagus_irregularis__XP_025187611.2__0  (14 tips)
+  Allomyces_macrogynus__KNE61755.1__0  (4 tips)
+177 proteins to scan; streaming Pfam profiles (this takes a few minutes)
+
+Gigaspora_rosea__RIB01874.1__0   [test]
+  119 tree tips, 119 distinct proteins, 3 species
+  protein length median 1020 aa (range 183-1293)
+  no accessory domain at all: 118/119 proteins
+  accessory domains:
+    PF23317   YVC1_C                 1/119 (  1%)  Calcium channel YVC1-like, C-terminal
+  architectures:
+    118x  Ion_trans
+      1x  Ion_trans + YVC1_C
+
+Rhizopus_delemar__XP_067527472.1__3   [test]
+  19 tree tips, 19 distinct proteins, 13 species
+  protein length median 2110 aa (range 1563-3046)
+  no accessory domain at all: 16/19 proteins
+  accessory domains:
+    PF03914   CBF                    2/19 ( 11%)  CBF/Mak21 family
+    PF36196   Mak21                  2/19 ( 11%)  Mak21 domain
+    PF30691   SPAC589_03c-like       1/19 (  5%)  Uncharacterized protein C589.03c-like
+    PF08016   PKD_channel            1/19 (  5%)  Polycystin cation channel
+  architectures:
+     16x  Ion_transx4
+      1x  Ion_transx4 + SPAC589_03c-like + CBF + Mak21
+      1x  Ion_transx4 + PKD_channel
+      1x  Ion_transx4 + CBF + Mak21
+
+Rhizophagus_irregularis__XP_065990981.1__0   [test]
+  19 tree tips, 19 distinct proteins, 2 species
+  protein length median 1271 aa (range 231-1561)
+  no accessory domain at all: 19/19 proteins
+  accessory domains: none above Pfam gathering thresholds
+  architectures:
+     19x  Ion_trans
+
+Mucor_lusitanicus__KAL0137458.1__2   [test]
+  17 tree tips, 17 distinct proteins, 12 species
+  protein length median 2109 aa (range 1563-3046)
+  no accessory domain at all: 14/17 proteins
+  accessory domains:
+    PF03914   CBF                    2/17 ( 12%)  CBF/Mak21 family
+    PF36196   Mak21                  2/17 ( 12%)  Mak21 domain
+    PF30691   SPAC589_03c-like       1/17 (  6%)  Uncharacterized protein C589.03c-like
+    PF08016   PKD_channel            1/17 (  6%)  Polycystin cation channel
+  architectures:
+     14x  Ion_transx4
+      1x  Ion_transx4 + SPAC589_03c-like + CBF + Mak21
+      1x  Ion_transx4 + PKD_channel
+      1x  Ion_transx4 + CBF + Mak21
+
+Rhizophagus_irregularis__XP_025187611.2__0   [test]
+  14 tree tips, 14 distinct proteins, 3 species
+  protein length median 269 aa (range 163-1209)
+  no accessory domain at all: 13/14 proteins
+  accessory domains:
+    PF23317   YVC1_C                 1/14 (  7%)  Calcium channel YVC1-like, C-terminal
+  architectures:
+     13x  Ion_trans
+      1x  YVC1_C + Ion_trans
+
+Allomyces_macrogynus__KNE61755.1__0   [CONTROL]
+  4 tree tips, 4 distinct proteins, 3 species
+  protein length median 720 aa (range 483-765)
+  no accessory domain at all: 4/4 proteins
+  accessory domains: none above Pfam gathering thresholds
+  architectures:
+      4x  Ion_trans + Ion_trans_2
+
+wrote results/family_annotation.tsv
+wrote results/family_accessory.tsv
+
+in >=50% of Gigaspora_rosea__RIB01874.1__0 but absent from the control:
+  nothing - same accessory complement as an ordinary channel
+
+in >=50% of Rhizopus_delemar__XP_067527472.1__3 but absent from the control:
+  nothing - same accessory complement as an ordinary channel
+
+in >=50% of Rhizophagus_irregularis__XP_065990981.1__0 but absent from the control:
+  nothing - same accessory complement as an ordinary channel
+
+in >=50% of Mucor_lusitanicus__KAL0137458.1__2 but absent from the control:
+  nothing - same accessory complement as an ordinary channel
+
+in >=50% of Rhizophagus_irregularis__XP_025187611.2__0 but absent from the control:
+  nothing - same accessory complement as an ordinary channel

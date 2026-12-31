@@ -5,7 +5,12 @@ WORK     := work
 RESULTS  := results
 CPUS     ?= 4
 
-.PHONY: all test pfam proteomes profiles scan summarize diagnose heatmap redundancy control phylogeny clades busco reference motifs annotate dark context figures stats power cterm versions rescan clean
+# Several steps pipe their output into tee. Without pipefail make would call
+# a crashed step a success.
+SHELL       := /bin/bash
+.SHELLFLAGS := -o pipefail -c
+
+.PHONY: all test pfam proteomes profiles scan summarize diagnose heatmap redundancy control phylogeny clades busco reference motifs annotate dark context figures stats power architecture cterm coil paper versions rescan clean
 
 all: summarize
 
@@ -24,6 +29,14 @@ test:
 	python3 bin/power_table.py --self-test
 	@echo
 	python3 bin/cterm_domain.py --self-test
+	@echo
+	python3 bin/coiled_coil.py --self-test
+	@echo
+	python3 bin/family_architecture.py --self-test
+	@echo
+	python3 bin/motifs.py --self-test
+	@echo
+	python3 bin/figures.py --selftest
 
 ## download Pfam-A.hmm and the clan table (~400 MB compressed)
 pfam: $(WORK)/pfam/Pfam-A.hmm.gz $(WORK)/pfam/Pfam-A.clans.tsv.gz
@@ -87,9 +100,12 @@ motifs: $(RESULTS)/domains.afa
 	python3 bin/motifs.py \
 	  --alignment $(RESULTS)/domains.afa \
 	  --annotation $(RESULTS)/tree_annotation.tsv \
-	  --out $(RESULTS)/filters.tsv
+	  --top 16 \
+	  --out $(RESULTS)/filters.tsv \
+	  --members $(RESULTS)/filter_members.tsv
 
 ## where the dark clusters sit, and whether they are confined to the family
+## (AGAINST=Gigaspora_rosea searches that proteome instead)
 context: $(RESULTS)/dark_clusters.tsv
 	python3 bin/cluster_context.py \
 	  --clusters $(RESULTS)/dark_clusters.tsv \
@@ -97,7 +113,8 @@ context: $(RESULTS)/dark_clusters.tsv
 	  --annotation $(RESULTS)/tree_annotation.tsv \
 	  --proteome-dir $(WORK)/proteomes \
 	  --fasta-dir $(RESULTS) \
-	  --cluster 1 2 3 \
+	  --cluster 1 2 3 4 5 \
+	  $(if $(AGAINST),--against $(AGAINST)) \
 	  --threads $(CPUS)
 
 ## what Pfam CANNOT see: the dark regions, and whether they match each other
@@ -108,6 +125,7 @@ dark: $(RESULTS)/tree_annotation.tsv
 	  --proteome-dir $(WORK)/proteomes \
 	  --out-dir $(RESULTS) \
 	  --top 4 \
+	  --top-clusters 5 \
 	  --control Allomyces_macrogynus__KNE61755.1__0 \
 	  --threads $(CPUS)
 
@@ -204,11 +222,44 @@ power: $(RESULTS)/expansion.tsv
 	  --expansion $(RESULTS)/expansion.tsv \
 	  --manifest config/species_manifest.tsv | tee $(RESULTS)/power.txt
 
+## how the proteins of the radiated family are built, in each species
+architecture: $(RESULTS)/dark_clusters.tsv
+	python3 bin/family_architecture.py \
+	  --regions $(RESULTS)/dark_regions.tsv \
+	  --clusters $(RESULTS)/dark_clusters.tsv \
+	  --segments $(RESULTS)/dark_segments.faa \
+	  --proteins $(RESULTS)/proteins.tsv \
+	  --proteome-dir $(WORK)/proteomes \
+	  --out $(RESULTS)/family_architecture.tsv \
+	  | tee $(RESULTS)/family_architecture.txt
+
 ## how conserved the C-terminal domain is, from the sequences `make dark` wrote
 cterm: $(RESULTS)/dark_cluster_1.faa
 	python3 bin/cterm_domain.py \
 	  --fasta $(RESULTS)/dark_cluster_1.faa \
 	  --hmm $(RESULTS)/cterm_domain.hmm | tee $(RESULTS)/cterm_domain.txt
+
+## does the end of the C-terminal domain look like a coiled coil?
+coil: $(RESULTS)/dark_cluster_1.faa
+	python3 bin/coiled_coil.py \
+	  --fasta $(RESULTS)/dark_cluster_1.faa | tee $(RESULTS)/coiled_coil.txt
+
+## re-run every step the paper reports, from the finished scan and tree on,
+## and keep what each step prints (about ten minutes)
+paper: $(WORK)/hits.tsv $(RESULTS)/domains.nwk
+	$(MAKE) -s --no-print-directory redundancy
+	$(MAKE) -s --no-print-directory clades   | tee $(RESULTS)/clades.txt
+	$(MAKE) -s --no-print-directory motifs   | tee $(RESULTS)/filters.txt
+	$(MAKE) -s --no-print-directory annotate | tee $(RESULTS)/annotate.txt
+	$(MAKE) -s --no-print-directory dark     | tee $(RESULTS)/dark.txt
+	$(MAKE) -s --no-print-directory context  | tee $(RESULTS)/context.txt
+	$(MAKE) -s --no-print-directory context AGAINST=Gigaspora_rosea \
+	  | tee $(RESULTS)/context_rosea.txt
+	$(MAKE) -s --no-print-directory architecture cterm coil stats power
+	$(MAKE) -s --no-print-directory figures versions
+	cp $(WORK)/hits.tsv $(RESULTS)/hits.tsv
+	@echo
+	@echo "Done. Everything the paper reports is in $(RESULTS)/."
 
 ## draw the publication figures as vector SVG into results/figures
 figures: $(RESULTS)/expansion.tsv $(RESULTS)/subfamilies.tsv
@@ -217,6 +268,7 @@ figures: $(RESULTS)/expansion.tsv $(RESULTS)/subfamilies.tsv
 	  --subfamilies $(RESULTS)/subfamilies.tsv \
 	  --busco $(RESULTS)/busco.tsv \
 	  --manifest config/species_manifest.tsv \
+	  --architecture $(RESULTS)/family_architecture.tsv \
 	  --out-dir $(RESULTS)/figures
 
 ## force a fresh scan after changing config/channel_families.tsv

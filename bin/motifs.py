@@ -22,6 +22,7 @@ GYG filter. If they do, the method is wrong and nothing it says is usable.
 Usage:
   motifs.py [--alignment results/domains.afa] [--annotation results/tree_annotation.tsv]
             [--top 8] [--out results/filters.tsv]
+            [--members results/filter_members.tsv]
   motifs.py --self-test
 """
 from __future__ import annotations
@@ -154,6 +155,16 @@ def species_of(tip):
     return tip.split("__")[0].replace("_", " ")
 
 
+def with_filter(aln):
+    """[(name, filter)] for every sequence with the strict motif."""
+    found = []
+    for name, seq in aln.items():
+        m = K_FILTER_STRICT.search(seq.replace("-", ""))
+        if m:
+            found.append((name, m.group(0)))
+    return found
+
+
 def self_test():
     print("self-test (no alignment file needed):")
     ok_all = True
@@ -191,6 +202,11 @@ def self_test():
     frac = member_fraction(["MTVGYGM", "MTVGYGM", "MEEEEEM"], K_FILTER_STRICT)
     ok = abs(frac - 2 / 3) < 1e-9
     print(f"  {'PASS' if ok else 'FAIL'}  member fraction {frac:.2f} (want 0.67)")
+    ok_all &= ok
+
+    got = with_filter({"a": "MT-VGYGM", "b": "MEEEEEM", "c": "MTIGFGM"})
+    ok = got == [("a", "TVGYG"), ("c", "TIGFG")]
+    print(f"  {'PASS' if ok else 'FAIL'}  sequences with a filter are listed one by one ({len(got)} of 3)")
     ok_all &= ok
 
     ad = acidic_density(["EEDD", "EE"])
@@ -243,6 +259,8 @@ def main():
     ap.add_argument("--annotation", default="results/tree_annotation.tsv")
     ap.add_argument("--top", type=int, default=8)
     ap.add_argument("--out", default="results/filters.tsv")
+    ap.add_argument("--members", default="results/filter_members.tsv",
+                    help="where to list the sequences that have the filter")
     ap.add_argument("--self-test", action="store_true")
     args = ap.parse_args()
 
@@ -329,6 +347,26 @@ def main():
     print("     negative the test is not discriminating, it is just failing, and")
     print("     a negative call on the AMF clade means nothing.")
     print(f"\nwrote {args.out}")
+
+    # The table above depends on where the clustering draws its lines, so also
+    # list the sequences themselves. That answers "which species have a
+    # potassium filter?" directly.
+    found = with_filter(aln)
+    by_species = Counter(sp_of.get(n, species_of(n)) for n, _ in found)
+    by_sub = Counter(sub_of.get(n, "?") for n, _ in found)
+    print(f"\n{len(found)} of {len(aln)} sequences have the strict filter "
+          f"T-x-G-[YF]-G")
+    for sp, n in by_species.most_common():
+        print(f"  {n:3d}  {sp}")
+    print("in these subfamilies:")
+    for sub, n in by_sub.most_common():
+        print(f"  {n:3d} of {len(groups[sub]):3d}  {sub}")
+    with open(args.members, "w") as fh:
+        fh.write("species\tsequence\tsubfamily\tfilter\n")
+        for name, motif in sorted(found, key=lambda x: (sub_of.get(x[0], "?"), x[0])):
+            fh.write(f"{sp_of.get(name, species_of(name))}\t{name}\t"
+                     f"{sub_of.get(name, '?')}\t{motif}\n")
+    print(f"wrote {args.members}")
 
 
 if __name__ == "__main__":

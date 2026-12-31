@@ -1,0 +1,121 @@
+
+====================================================================
+cluster 1: 65 distinct regions in 65 proteins, 3 species
+    Gigaspora_margarita: 38
+    Gigaspora_rosea: 25
+    Rhizophagus_irregularis: 2
+  position of the segment midpoint:
+    C-terminal third      65/65
+  relative position median 0.94 (range 0.77-0.97)
+  proteins carrying more than one segment of this cluster: 0/65
+  -> one copy per protein, 100% in the C-terminal third, positions spanning 0.20 of protein length.
+     Consistent with a domain at a fixed position.
+
+====================================================================
+cluster 2: 28 distinct regions in 28 proteins, 2 species
+    Gigaspora_margarita: 25
+    Gigaspora_rosea: 3
+  position of the segment midpoint:
+    N-terminal third      18/28
+    middle third          10/28
+  relative position median 0.33 (range 0.26-0.39)
+  proteins carrying more than one segment of this cluster: 0/28
+  -> one copy per protein, but position varies (spread 0.13 of protein length). Not a fixed-position domain on this evidence.
+
+====================================================================
+cluster 3: 26 distinct regions in 26 proteins, 2 species
+    Gigaspora_margarita: 19
+    Gigaspora_rosea: 7
+  position of the segment midpoint:
+    N-terminal third      14/26
+    middle third          12/26
+  relative position median 0.33 (range 0.30-0.37)
+  proteins carrying more than one segment of this cluster: 0/26
+  -> one copy per protein, but position varies (spread 0.07 of protein length). Not a fixed-position domain on this evidence.
+
+====================================================================
+cluster 4: 17 distinct regions in 17 proteins, 2 species
+    Gigaspora_margarita: 12
+    Gigaspora_rosea: 5
+  position of the segment midpoint:
+    C-terminal third      17/17
+  relative position median 0.94 (range 0.77-0.96)
+  proteins carrying more than one segment of this cluster: 0/17
+  -> one copy per protein, 100% in the C-terminal third, positions spanning 0.18 of protein length.
+     Consistent with a domain at a fixed position.
+
+====================================================================
+cluster 5: 9 distinct regions in 9 proteins, 8 species
+  (6 duplicate listing(s) dropped: proteins belonging to two repeat-position subfamilies)
+    Gigaspora_margarita: 2
+    Rhizophagus_irregularis: 1
+    Coprinopsis_cinerea: 1
+    Schizophyllum_commune: 1
+    Trichoderma_harzianum: 1
+    Aspergillus_nidulans: 1
+    Cordyceps_militaris: 1
+    Neurospora_crassa: 1
+  position of the segment midpoint:
+    C-terminal third       9/9
+  relative position median 0.92 (range 0.90-0.92)
+  proteins carrying more than one segment of this cluster: 0/9
+  -> one copy per protein, 100% in the C-terminal third, positions spanning 0.02 of protein length.
+     Consistent with a domain at a fixed position.
+
+====================================================================
+proteins carrying segments of more than one cluster, N to C order:
+    cluster 3 then cluster 1: 18 proteins
+    cluster 2 then cluster 4: 13 proteins
+    cluster 2 then cluster 1: 8 proteins
+
+====================================================================
+is the region confined to the channel family, or genome-wide?
+
+  cluster 1 vs the whole Gigaspora_margarita proteome (29544 proteins)
+    self-recovery: 38/38 of the source proteins found again (100%)
+    proteins hit: 113
+      in this cluster's own subfamily: 38
+      other proteins with a channel domain: 32
+      no channel domain at all: 43  (0.15% of the proteome)
+    -> 43 non-channel protein(s), 0.15% of the proteome. Too few for a repeat
+       element; this is a domain family somewhat wider than the channel clade.
+       strongest non-channel hits: KAF0520414.1, KAF0520411.1, KAF0520413.1, KAF0333017.1, KAF0558404.1
+
+  cluster 2 vs the whole Gigaspora_margarita proteome (29544 proteins)
+    self-recovery: 25/25 of the source proteins found again (100%)
+    proteins hit: 59
+      in this cluster's own subfamily: 25
+      other proteins with a channel domain: 12
+      no channel domain at all: 22  (0.07% of the proteome)
+    -> 22 non-channel protein(s), 0.07% of the proteome. Too few for a repeat
+       element; this is a domain family somewhat wider than the channel clade.
+       strongest non-channel hits: KAF0520414.1, KAF0459576.1, KAF0520412.1, KAF0520411.1, KAF0459569.1
+
+  cluster 3 vs the whole Gigaspora_margarita proteome (29544 proteins)
+    self-recovery: 19/19 of the source proteins found again (100%)
+    proteins hit: 62
+      in this cluster's own subfamily: 19
+      other proteins with a channel domain: 8
+      no channel domain at all: 35  (0.12% of the proteome)
+    -> 35 non-channel protein(s), 0.12% of the proteome. Too few for a repeat
+       element; this is a domain family somewhat wider than the channel clade.
+       strongest non-channel hits: KAF0363846.1, KAF0511002.1, KAF0511001.1, KAF0541195.1, KAF0502925.1
+
+  cluster 4 vs the whole Gigaspora_margarita proteome (29544 proteins)
+    self-recovery: 12/12 of the source proteins found again (100%)
+    proteins hit: 104
+      in this cluster's own subfamily: 12
+      other proteins with a channel domain: 56
+      no channel domain at all: 36  (0.12% of the proteome)
+    -> 36 non-channel protein(s), 0.12% of the proteome. Too few for a repeat
+       element; this is a domain family somewhat wider than the channel clade.
+       strongest non-channel hits: KAF0464557.1, KAF0520414.1, KAF0520411.1, KAF0520413.1, KAF0459569.1
+
+  cluster 5 vs the whole Gigaspora_margarita proteome (29544 proteins)
+    self-recovery: 2/2 of the source proteins found again (100%)
+    (control is underpowered at 2 source protein(s) for this species)
+    proteins hit: 2
+      in this cluster's own subfamily: 2
+      other proteins with a channel domain: 0
+      no channel domain at all: 0  (0.00% of the proteome)
+    -> found only in channel proteins. The region belongs to the channel families and nothing else.

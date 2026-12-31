@@ -1,0 +1,86 @@
+
+Gigaspora_rosea__RIB01874.1__0   [test]
+  119 proteins, 101341 residues total
+  Pfam explains 29% of the residues; 71% sits in 181 dark segments >= 60 aa
+  segment length median 182 aa (range 65-910)
+  windowed entropy 3.28 bits (max 4.32; 14% of windows below 3.0)
+  composition: 38% disorder-promoting (STNQGPAE), 14% aromatic, 0.9% Cys
+  -> composition looks like folded protein, not filler
+
+Rhizopus_delemar__XP_067527472.1__3   [test]
+  19 proteins, 41539 residues total
+  Pfam explains 53% of the residues; 47% sits in 61 dark segments >= 60 aa
+  segment length median 301 aa (range 61-1260)
+  windowed entropy 3.25 bits (max 4.32; 16% of windows below 3.0)
+  composition: 48% disorder-promoting (STNQGPAE), 10% aromatic, 0.5% Cys
+  -> composition looks like folded protein, not filler
+
+Rhizophagus_irregularis__XP_065990981.1__0   [test]
+  19 proteins, 21679 residues total
+  Pfam explains 22% of the residues; 78% sits in 35 dark segments >= 60 aa
+  segment length median 196 aa (range 88-1139)
+  windowed entropy 3.27 bits (max 4.32; 15% of windows below 3.0)
+  composition: 39% disorder-promoting (STNQGPAE), 14% aromatic, 1.1% Cys
+  -> composition looks like folded protein, not filler
+
+Mucor_lusitanicus__KAL0137458.1__2   [test]
+  17 proteins, 37122 residues total
+  Pfam explains 53% of the residues; 47% sits in 53 dark segments >= 60 aa
+  segment length median 301 aa (range 61-1260)
+  windowed entropy 3.25 bits (max 4.32; 16% of windows below 3.0)
+  composition: 48% disorder-promoting (STNQGPAE), 10% aromatic, 0.5% Cys
+  -> composition looks like folded protein, not filler
+
+Allomyces_macrogynus__KNE61755.1__0   [CONTROL]
+  4 proteins, 2543 residues total
+  Pfam explains 36% of the residues; 64% sits in 6 dark segments >= 60 aa
+  segment length median 286 aa (range 170-317)
+  windowed entropy 3.09 bits (max 4.32; 33% of windows below 3.0)
+  composition: 54% disorder-promoting (STNQGPAE), 8% aromatic, 0.2% Cys
+  -> looks low-complexity / disordered
+
+wrote results/dark_regions.tsv
+wrote results/dark_segments.faa  (336 segments)
+
+====================================================================
+do the dark regions align to each other?  (mmseqs, 30% identity, 50% coverage of the shorter)
+  wrote results/dark_clusters.tsv
+
+  largest clusters:
+    #1  65 segments from 65 proteins, 3 species, 1 subfamily/ies
+        median segment 119 aa (range 66-202)
+        Gigaspora_rosea__RIB01874.1__0
+    #2  28 segments from 28 proteins, 2 species, 1 subfamily/ies
+        median segment 715 aa (range 372-815)
+        Gigaspora_rosea__RIB01874.1__0
+    #3  26 segments from 26 proteins, 2 species, 1 subfamily/ies
+        median segment 727 aa (range 579-910)
+        Gigaspora_rosea__RIB01874.1__0
+    #4  17 segments from 17 proteins, 2 species, 1 subfamily/ies
+        median segment 125 aa (range 103-182)
+        Gigaspora_rosea__RIB01874.1__0
+    #5  15 segments from 9 proteins, 8 species, 2 subfamily/ies
+        median segment 338 aa (range 310-430)
+        Mucor_lusitanicus__KAL0137458.1__2
+  wrote results/dark_cluster_1.faa
+  wrote results/dark_cluster_2.faa
+  wrote results/dark_cluster_3.faa
+  wrote results/dark_cluster_4.faa
+  wrote results/dark_cluster_5.faa
+
+  Those are conserved regions that Pfam has no model for. The next
+  step is outside this pipeline: a profile-profile search (HHpred)
+  or a structure prediction on one representative of each.
+  336 segments -> 66 clusters; 49 cluster(s) hold more than one segment
+
+  clusters by the subfamilies they join:
+    within  Mucor_lusitanicus__KAL0137458.1__2       29
+    ACROSS  Mucor_lusitanicus__KAL0137458.1__2       29
+            Rhizopus_delemar__XP_067527472.1__3      (1 on distinct proteins)
+    within  Rhizopus_delemar__XP_067527472.1__3      29
+    within  Gigaspora_rosea__RIB01874.1__0           14
+    within  Rhizophagus_irregularis__XP_065990981.1_ 6
+
+  largest cluster: 65 segments, 1 subfamily/ies
+  -> 1 cluster(s) join different subfamilies on proteins that do not overlap.
+     The dark region is genuinely shared and Pfam has no model for it.

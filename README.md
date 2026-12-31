@@ -39,9 +39,12 @@ make motifs        # potassium selectivity filter calls
 make annotate      # full-Pfam annotation of the largest subfamilies
 make dark          # regions Pfam does not model, and whether they match
 make context       # where those regions sit, and whether they are family-specific
+make architecture  # how the proteins of the radiated family are built
 make cterm         # how conserved the C-terminal domain is
+make coil          # whether its end looks like a coiled coil
 make stats         # recorded vs not recorded, as reported in the paper
 make power         # how often that test would find a real difference (Table 2)
+make paper         # re-run every step the paper reports and keep the output
 ```
 
 Each target is described by the comment above it in the `Makefile`.

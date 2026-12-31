@@ -11,12 +11,7 @@ Three figures, each read from a results table rather than transcribed:
 
   fig1  expansion index per genome          <- results/expansion.tsv
   fig2  concentration into one subfamily    <- results/subfamilies.tsv
-  fig3  domain architecture of the family   <- measured medians, passed as args
-
-Figure 3 is a schematic. Its segment lengths are medians reported by the dark
-and context steps rather than a table this script can read, so they are
-arguments with the manuscript's values as defaults. Change them there and the
-drawing follows; it is drawn strictly to scale so a wrong number looks wrong.
+  fig3  domain architecture of the family   <- results/family_architecture.tsv
 
 Colours are #1B6CA8 and #D97706, which clear a lightness band, a chroma floor,
 adjacent-pair separation under protanopia and tritanopia, and 3:1 contrast on
@@ -338,29 +333,42 @@ def figure2(subfam) -> str:
     return s.render()
 
 
-def figure3(rosea_channel, rosea_cterm, margarita_nterm) -> str:
+def architecture_tracks(rows, long_n=500):
+    """[(species, members like this, all members, N-terminal, channel, C-terminal)]
+
+    Each Gigaspora species gives two tracks: members with a long N-terminal
+    region and members without. Segment lengths are medians within the track.
+    """
+    tracks = []
+    for with_n in (True, False):
+        for sp in ("Gigaspora_margarita", "Gigaspora_rosea"):
+            mine = [r for r in rows if r["species"] == sp]
+            part = [r for r in mine if (int(r["n_term"]) >= long_n) == with_n]
+            if not part:
+                continue
+            c_term = [int(r["c_term"]) for r in part if int(r["c_term"])]
+            tracks.append((
+                sp.replace("_", " "), len(part), len(mine),
+                round(statistics.median(int(r["n_term"]) for r in part))
+                if with_n else 0,
+                round(statistics.median(int(r["annotated"]) for r in part)),
+                round(statistics.median(c_term)) if c_term else 0))
+    return tracks
+
+
+def figure3(tracks) -> str:
     """Architecture tracks, strictly to scale in residues.
 
     Deliberately carries no per-track total. Each segment length is a median
-    over the family, and medians are not additive: 240 + 119 + 715 is 1074,
-    while the measured median protein length is 1042. Printing a sum next to
-    the track would assert an identity that does not hold. The scale axis
-    below gives the reader the residue positions; the measured medians belong
-    in the caption, where they can be stated as what they are.
+    over the track, and medians are not additive, so a printed sum would not
+    match the median protein length. The scale axis gives the residue
+    positions; the measured medians belong in the caption.
     """
-    tracks = [
-        ("Gigaspora rosea",
-         [("Ion_trans", rosea_channel, BLUE),
-          ("C-terminal domain, no Pfam match", rosea_cterm, AMBER)]),
-        ("Gigaspora margarita",
-         [("N-terminal region", margarita_nterm, None),
-          ("Ion_trans", rosea_channel, BLUE),
-          ("C-terminal domain, no Pfam match", rosea_cterm, AMBER)]),
-    ]
-    total = max(sum(seg[1] for seg in segs) for _, segs in tracks)
-    plot_w, th = 560.0, 26.0
-    s = SVG(PAD_L + plot_w + 60, 246)
-    hatched = s.hatch("merged", MUTED)
+    total = max(n + ch + c for *_, n, ch, c in tracks)
+    plot_w, th, step = 470.0, 24.0, 42
+    height = 76 + len(tracks) * step + 78
+    s = SVG(PAD_L + plot_w + 130, height)
+    hatched = s.hatch("nterm", MUTED)
 
     def W(aa):
         return (aa / total) * plot_w
@@ -370,26 +378,29 @@ def figure3(rosea_channel, rosea_cterm, margarita_nterm) -> str:
     s.text(14, 41, "segment lengths are medians, drawn to scale in residues",
            size=10.5, fill=MUTED)
 
-    for i, (sp, segs) in enumerate(tracks):
-        y = 76 + i * 56
+    for i, (sp, n, of, n_term, channel, c_term) in enumerate(tracks):
+        y = 76 + i * step
         x = PAD_L
-        for name, aa, colour in segs:
+        for aa, colour in ((n_term, None), (channel, BLUE), (c_term, AMBER)):
+            if not aa:
+                continue
             s.rect(x, y, W(aa) - 2, th, colour or hatched, rx=3,
                    **({} if colour else {"stroke": MUTED, "stroke_width": 1}))
-            if W(aa) > 46:
-                cx = x + W(aa) / 2 - 1
-                if colour is None:
-                    # hatching shows through text; clear a patch for it
-                    s.rect(cx - len(str(aa)) * 3.6 - 4, y + th / 2 - 8,
-                           len(str(aa)) * 7.2 + 8, 16, "#FFFFFF", rx=3)
-                s.text(cx, y + th / 2 + 4, f"{aa}", size=10, anchor="middle",
-                       fill="#FFFFFF" if colour else INK)
+            cx = x + W(aa) / 2 - 1
+            if colour is None:
+                # hatching shows through text; clear a patch for it
+                s.rect(cx - len(str(aa)) * 3.6 - 4, y + th / 2 - 8,
+                       len(str(aa)) * 7.2 + 8, 16, "#FFFFFF", rx=3)
+            s.text(cx, y + th / 2 + 4, f"{aa}", size=10, anchor="middle",
+                   fill="#FFFFFF" if colour else INK)
             x += W(aa)
         s.text(PAD_L - 10, y + th / 2 + 4, sp, size=11, anchor="end",
                italic=True)
+        s.text(x + 8, y + th / 2 + 4, f"{n} of {of} members", size=10.5,
+               fill=MUTED)
 
     # residue scale, in place of a per-track total that would not be true
-    axis_y = 76 + len(tracks) * 56 - 12
+    axis_y = 76 + len(tracks) * step - 4
     s.line(PAD_L, axis_y, PAD_L + plot_w, axis_y, stroke=RULE)
     for t in nice_ticks(total):
         if t > total:
@@ -398,16 +409,14 @@ def figure3(rosea_channel, rosea_cterm, margarita_nterm) -> str:
         s.text(PAD_L + W(t), axis_y + 16, f"{t:g}", size=9.5, fill=MUTED,
                anchor="middle")
 
-    ly, lx = 196, PAD_L
-    for name, colour in (("Ion_trans", BLUE),
-                         ("C-terminal domain, no Pfam match", AMBER),
-                         ("N-terminal region (merged gene model)", None)):
+    ly, lx = axis_y + 34, PAD_L
+    for name, colour in (("Ion_trans domain", BLUE),
+                         ("C-terminal region, no Pfam match", AMBER),
+                         ("N-terminal region, no Pfam match", None)):
         s.rect(lx, ly, 10, 10, colour or hatched, rx=2,
                **({} if colour else {"stroke": MUTED, "stroke_width": 1}))
         s.text(lx + 16, ly + 9, name, size=10, fill=MUTED)
-        ly += 16
-        if ly > 212:
-            ly, lx = 196, lx + 250
+        lx += 130 if name.startswith("Ion") else 215
     return s.render()
 
 
@@ -472,8 +481,20 @@ def selftest() -> int:
             ("underscore form normalises", slug("Gigaspora_margarita")
              == "Gigaspora margarita"),
         ]
+        arch = [{"species": sp, "n_term": n, "annotated": "240", "c_term": c}
+                for sp, n, c in (("Gigaspora_margarita", "720", "119"),
+                                 ("Gigaspora_margarita", "0", "0"),
+                                 ("Gigaspora_rosea", "750", "119"),
+                                 ("Gigaspora_rosea", "80", "119"))]
+        tracks = architecture_tracks(arch)
+        checks.append(("fig3 splits each species by the N-terminal region",
+                       [t[:4] for t in tracks]
+                       == [("Gigaspora margarita", 1, 2, 720),
+                           ("Gigaspora rosea", 1, 2, 750),
+                           ("Gigaspora margarita", 1, 2, 0),
+                           ("Gigaspora rosea", 1, 2, 0)]))
         svgs = {"fig1": figure1(e, b, m), "fig2": figure2(f),
-                "fig3": figure3(240, 119, 715)}
+                "fig3": figure3(tracks)}
         for name, doc in svgs.items():
             checks.append((f"{name} is well-formed svg",
                            doc.startswith("<?xml") and
@@ -483,16 +504,15 @@ def selftest() -> int:
         checks.append(("high-duplication genome is hatched",
                        "url(#dup)" in svgs["fig1"]))
         # Segment widths must be proportional to residue counts, and no track
-        # may be labelled with a sum of medians: 240+119+715 = 1074, while the
-        # measured median is 1042, so such a label would assert a false
-        # identity. Both are guarded because an earlier draft printed the sum.
-        f3 = figure3(240, 119, 715)
-        checks.append(("fig3 carries no summed total", "1074" not in f3))
+        # may be labelled with a sum of medians: medians do not add up, so the
+        # sum (here 720 + 240 + 119 = 1079) is not the median protein length.
+        f3 = figure3(tracks)
+        checks.append(("fig3 carries no summed total", "1079" not in f3))
         widths = [float(w) for w in __import__("re").findall(
             r'<rect x="[\d.]+" y="76\.00" width="([\d.]+)"', f3)]
         checks.append(("fig3 segments are to scale",
-                       len(widths) == 2 and
-                       abs((widths[0] + 2) / (widths[1] + 2)
+                       len(widths) == 3 and
+                       abs((widths[1] + 2) / (widths[2] + 2)
                            - 240 / 119) < 0.02))
 
         for label, passed in checks:
@@ -511,12 +531,7 @@ def main() -> int:
     ap.add_argument("--manifest", default="config/species_manifest.tsv")
     ap.add_argument("--out-dir", default="results/figures")
     ap.add_argument("--threshold", type=float, default=1.5)
-    ap.add_argument("--channel-aa", type=int, default=240,
-                    help="median Ion_trans domain length")
-    ap.add_argument("--cterm-aa", type=int, default=119,
-                    help="median C-terminal novel domain length")
-    ap.add_argument("--nterm-aa", type=int, default=715,
-                    help="median N-terminal region length (G. margarita)")
+    ap.add_argument("--architecture", default="results/family_architecture.tsv")
     ap.add_argument("--selftest", action="store_true")
     args = ap.parse_args()
 
@@ -528,6 +543,8 @@ def main() -> int:
                    ("species", "n_representatives", "largest_subfamily"))
     busco = read_busco(args.busco)
     man = read_manifest(args.manifest)
+    arch = read_tsv(args.architecture, ("species", "n_term", "annotated",
+                                        "c_term"))
 
     if not busco:
         print(f"[warn] {args.busco} not found: no assembly-quality hatching "
@@ -540,7 +557,7 @@ def main() -> int:
     out = {
         "fig1.svg": figure1(exp, busco, man, args.threshold),
         "fig2.svg": figure2(sub),
-        "fig3.svg": figure3(args.channel_aa, args.cterm_aa, args.nterm_aa),
+        "fig3.svg": figure3(architecture_tracks(arch)),
     }
     for name, doc in out.items():
         path = os.path.join(args.out_dir, name)

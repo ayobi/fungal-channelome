@@ -1,0 +1,27 @@
+Gigaspora_rosea__RIB01874.1__0: 119 members
+
+                             members   long N-terminal region   C-terminal region   both
+  Gigaspora margarita             71                 59 (83%)                  57     47
+  Gigaspora rosea                 46                 18 (39%)                  31     16
+  Rhizophagus irregularis          2                 2 (100%)                   2      2
+
+  Gigaspora margarita: the region has a median of 727 residues (511 to 910).
+    Median protein length is 1080 with it and 410 without it.
+  Gigaspora rosea: the region has a median of 751 residues (612 to 851).
+    Median protein length is 1127.5 with it and 301.5 without it.
+
+1. Sequence clusters
+
+  55 of the 59 Gigaspora margarita regions are in the 6 clusters that hold both species
+  17 of the 18 Gigaspora rosea regions are in the 6 clusters that hold both species
+
+2. Profile from Gigaspora margarita against Gigaspora rosea
+
+  built from 59 regions, 891 columns
+  finds 18 of 18 Gigaspora rosea regions (E < 1e-10, at least half of the profile)
+
+3. The region in the whole proteomes
+
+                              proteins with it   with a channel domain   without
+  Gigaspora margarita                      143                      81        62
+  Gigaspora rosea                           51                      19        32

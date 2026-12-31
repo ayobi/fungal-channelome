@@ -1,0 +1,176 @@
+
+======================================================================
+subfamily Gigaspora_rosea__RIB01874.1__0
+  119 seqs, 3 species, 60% Gigaspora margarita
+  consensus K+ filter: none
+  members matching strict TxG[YF]G: 0%   relaxed: 8%
+  mean acidic residues per domain: 11.6 (context only - ~10% D/E is normal and this does not discriminate)
+  mean coverage of the HMM match columns: 83%
+  -> no K+ filter - not a K+-selective pore
+
+======================================================================
+subfamily Rhizopus_delemar__XP_067527472.1__3
+  19 seqs, 13 species, 21% Allomyces macrogynus
+  consensus K+ filter: none
+  members matching strict TxG[YF]G: 0%   relaxed: 5%
+  mean acidic residues per domain: 13.3 (context only - ~10% D/E is normal and this does not discriminate)
+  mean coverage of the HMM match columns: 92%
+  -> no K+ filter - not a K+-selective pore
+
+======================================================================
+subfamily Rhizophagus_irregularis__XP_065990981.1__0
+  19 seqs, 2 species, 89% Rhizophagus irregularis
+  consensus K+ filter: none
+  members matching strict TxG[YF]G: 0%   relaxed: 0%
+  mean acidic residues per domain: 13.9 (context only - ~10% D/E is normal and this does not discriminate)
+  mean coverage of the HMM match columns: 85%
+  -> no K+ filter - not a K+-selective pore
+
+======================================================================
+subfamily Mucor_lusitanicus__KAL0137458.1__2
+  17 seqs, 12 species, 18% Allomyces macrogynus
+  consensus K+ filter: none
+  members matching strict TxG[YF]G: 0%   relaxed: 12%
+  mean acidic residues per domain: 13.7 (context only - ~10% D/E is normal and this does not discriminate)
+  mean coverage of the HMM match columns: 95%
+  -> no K+ filter - not a K+-selective pore
+
+======================================================================
+subfamily Rhizophagus_irregularis__XP_025187611.2__0
+  14 seqs, 3 species, 71% Gigaspora rosea
+  consensus K+ filter: none
+  members matching strict TxG[YF]G: 0%   relaxed: 14%
+  mean acidic residues per domain: 7.1 (context only - ~10% D/E is normal and this does not discriminate)
+  mean coverage of the HMM match columns: 48%
+  -> inconclusive - domains cover only 48% of the model, the filter region may be absent from these envelopes
+
+======================================================================
+subfamily Aspergillus_nidulans__XP_658772.1__0
+  14 seqs, 11 species, 21% Allomyces macrogynus
+  consensus K+ filter: none
+  members matching strict TxG[YF]G: 0%   relaxed: 7%
+  mean acidic residues per domain: 14.1 (context only - ~10% D/E is normal and this does not discriminate)
+  mean coverage of the HMM match columns: 91%
+  -> no K+ filter - not a K+-selective pore
+
+======================================================================
+subfamily Schizophyllum_commune__XP_050199758.1__1
+  12 seqs, 11 species, 17% Mucor lusitanicus
+  consensus K+ filter: none
+  members matching strict TxG[YF]G: 0%   relaxed: 0%
+  mean acidic residues per domain: 17.1 (context only - ~10% D/E is normal and this does not discriminate)
+  mean coverage of the HMM match columns: 93%
+  -> no K+ filter - not a K+-selective pore
+
+======================================================================
+subfamily Gigaspora_margarita__KAF0487694.1__0
+  9 seqs, 7 species, 22% Gigaspora margarita
+  consensus K+ filter: TTGYG  (strict match, column 189)
+    context: ...VLVTIT[TTGYG]DMVPTT...
+  members matching strict TxG[YF]G: 100%   relaxed: 100%
+  mean acidic residues per domain: 12.7 (context only - ~10% D/E is normal and this does not discriminate)
+  mean coverage of the HMM match columns: 85%
+  -> potassium-selective (Shaker/K2P-like)
+
+======================================================================
+subfamily Spizellomyces_punctatus__XP_016607805.1__0
+  7 seqs, 7 species, 14% Gigaspora margarita
+  consensus K+ filter: none
+  members matching strict TxG[YF]G: 0%   relaxed: 0%
+  mean acidic residues per domain: 5.0 (context only - ~10% D/E is normal and this does not discriminate)
+  mean coverage of the HMM match columns: 38%
+  -> inconclusive - domains cover only 38% of the model, the filter region may be absent from these envelopes
+
+======================================================================
+subfamily Rhizophagus_irregularis__XP_025166018.1__0
+  7 seqs, 6 species, 29% Gigaspora margarita
+  consensus K+ filter: none
+  members matching strict TxG[YF]G: 0%   relaxed: 0%
+  mean acidic residues per domain: 10.1 (context only - ~10% D/E is normal and this does not discriminate)
+  mean coverage of the HMM match columns: 41%
+  -> inconclusive - domains cover only 41% of the model, the filter region may be absent from these envelopes
+
+======================================================================
+subfamily Rhizophagus_irregularis__XP_025187832.2__0
+  7 seqs, 2 species, 86% Rhizophagus irregularis
+  consensus K+ filter: none
+  members matching strict TxG[YF]G: 0%   relaxed: 14%
+  mean acidic residues per domain: 15.7 (context only - ~10% D/E is normal and this does not discriminate)
+  mean coverage of the HMM match columns: 81%
+  -> no K+ filter - not a K+-selective pore
+
+======================================================================
+subfamily Allomyces_macrogynus__KNE61755.1__0
+  4 seqs, 3 species, 50% Allomyces macrogynus
+  consensus K+ filter: TTGYG  (strict match, column 189)
+    context: ...SIVTIT[TTGYG]DVVPVT...
+  members matching strict TxG[YF]G: 100%   relaxed: 100%
+  mean acidic residues per domain: 9.8 (context only - ~10% D/E is normal and this does not discriminate)
+  mean coverage of the HMM match columns: 81%
+  -> potassium-selective (Shaker/K2P-like)
+
+======================================================================
+subfamily Allomyces_macrogynus__KNE62264.1__1
+  4 seqs, 1 species, 100% Allomyces macrogynus
+  consensus K+ filter: TLAIA  (relaxed match, column 140)
+    context: ...VLFMAV[TLAIA]STMAMQ...
+  members matching strict TxG[YF]G: 0%   relaxed: 50%
+  mean acidic residues per domain: 10.5 (context only - ~10% D/E is normal and this does not discriminate)
+  mean coverage of the HMM match columns: 70%
+  -> probably potassium-selective
+
+======================================================================
+subfamily Allomyces_macrogynus__KNE57432.1__0
+  4 seqs, 1 species, 100% Allomyces macrogynus
+  consensus K+ filter: none
+  members matching strict TxG[YF]G: 0%   relaxed: 0%
+  mean acidic residues per domain: 8.0 (context only - ~10% D/E is normal and this does not discriminate)
+  mean coverage of the HMM match columns: 64%
+  -> no K+ filter - not a K+-selective pore
+
+======================================================================
+subfamily Allomyces_macrogynus__KNE55683.1__0
+  4 seqs, 1 species, 100% Allomyces macrogynus
+  consensus K+ filter: TIGLA  (relaxed match, column 211)
+    context: ...------[TIGLA]MFLSGL...
+  members matching strict TxG[YF]G: 0%   relaxed: 50%
+  mean acidic residues per domain: 13.2 (context only - ~10% D/E is normal and this does not discriminate)
+  mean coverage of the HMM match columns: 87%
+  -> probably potassium-selective
+
+======================================================================
+subfamily Cordyceps_militaris__XP_006669503.1__0
+  4 seqs, 4 species, 25% Aspergillus nidulans
+  consensus K+ filter: none
+  members matching strict TxG[YF]G: 0%   relaxed: 25%
+  mean acidic residues per domain: 12.0 (context only - ~10% D/E is normal and this does not discriminate)
+  mean coverage of the HMM match columns: 79%
+  -> no K+ filter - not a K+-selective pore
+
+CONTROLS, both of which must hold before any row above is usable:
+  1. The ~13-species subfamilies are the third and fourth repeats of
+     Cav-fold channels and must come back WITHOUT a K+ filter.
+  2. At least one subfamily must come back WITH one. If every row is
+     negative the test is not discriminating, it is just failing, and
+     a negative call on the AMF clade means nothing.
+
+wrote results/filters.tsv
+
+21 of 312 sequences have the strict filter T-x-G-[YF]-G
+    7  Allomyces macrogynus
+    3  Gigaspora margarita
+    3  Spizellomyces punctatus
+    3  Rhizophagus irregularis
+    1  Batrachochytrium dendrobatidis
+    1  Coprinopsis cinerea
+    1  Rhizopus delemar
+    1  Schizophyllum commune
+    1  Mucor lusitanicus
+in these subfamilies:
+    9 of   9  Gigaspora_margarita__KAF0487694.1__0
+    4 of   4  Allomyces_macrogynus__KNE61755.1__0
+    3 of   3  Allomyces_macrogynus__KNE62879.1__0
+    2 of   2  Allomyces_macrogynus__KNE68979.1__0
+    2 of   2  Spizellomyces_punctatus__XP_016612282.1__0
+    1 of   1  Spizellomyces_punctatus__XP_016608315.1__0
+wrote results/filter_members.tsv
