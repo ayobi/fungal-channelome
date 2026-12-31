@@ -15,10 +15,13 @@ Gigaspora_rosea__RIB01874.1__0: 119 members
   55 of the 59 Gigaspora margarita regions are in the 6 clusters that hold both species
   17 of the 18 Gigaspora rosea regions are in the 6 clusters that hold both species
 
-2. Profile from Gigaspora margarita against Gigaspora rosea
+2. Profile from Gigaspora margarita against the other species
 
   built from 59 regions, 891 columns
-  finds 18 of 18 Gigaspora rosea regions (E < 1e-10, at least half of the profile)
+  a hit needs E < 1e-10 and at least half of the profile
+
+  finds 18 of 18 Gigaspora rosea regions
+  finds 2 of 2 Rhizophagus irregularis regions
 
 3. The region in the whole proteomes
 

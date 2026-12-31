@@ -7,8 +7,8 @@ subfamily Gigaspora_rosea__RIB01874.1__0
   inside that split but not in the subfamily: Gigaspora rosea x10, Rhizophagus irregularis x4, Gigaspora margarita x1
   nearest tips outside the subfamily:
       0.070  Gigaspora rosea                  Gigaspora_rosea__RIB05666.1__0
-      0.079  Gigaspora rosea                  Gigaspora_rosea__RIB06367.1__0
       0.079  Gigaspora rosea                  Gigaspora_rosea__RIB06365.1__0
+      0.079  Gigaspora rosea                  Gigaspora_rosea__RIB06367.1__0
       0.175  Gigaspora rosea                  Gigaspora_rosea__RIB14471.1__0
       0.236  Gigaspora rosea                  Gigaspora_rosea__RIB24244.1__0
       0.310  Gigaspora rosea                  Gigaspora_rosea__RIB15874.1__0
@@ -63,7 +63,7 @@ subfamily Rhizophagus_irregularis__XP_065990981.1__0
 
 ======================================================================
 subfamily Mucor_lusitanicus__KAL0137458.1__2
-  17 tips, 12 species, 18% Mucor lusitanicus
+  17 tips, 12 species, 18% Allomyces macrogynus
   best split in tree: 20 tips, F1 0.92 (purity 0.85, completeness 1.00)
   -> essentially monophyletic: a real clade, not a clustering artifact
   inside that split but not in the subfamily: Allomyces macrogynus x1, Aspergillus nidulans x1, Candida albicans x1

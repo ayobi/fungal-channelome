@@ -1,3 +1,4 @@
+the strict filter starts at column 189, so a relaxed match only counts there
 
 ======================================================================
 subfamily Gigaspora_rosea__RIB01874.1__0
@@ -112,12 +113,11 @@ subfamily Allomyces_macrogynus__KNE61755.1__0
 ======================================================================
 subfamily Allomyces_macrogynus__KNE62264.1__1
   4 seqs, 1 species, 100% Allomyces macrogynus
-  consensus K+ filter: TLAIA  (relaxed match, column 140)
-    context: ...VLFMAV[TLAIA]STMAMQ...
+  consensus K+ filter: none
   members matching strict TxG[YF]G: 0%   relaxed: 50%
   mean acidic residues per domain: 10.5 (context only - ~10% D/E is normal and this does not discriminate)
   mean coverage of the HMM match columns: 70%
-  -> probably potassium-selective
+  -> no K+ filter - not a K+-selective pore
 
 ======================================================================
 subfamily Allomyces_macrogynus__KNE57432.1__0
@@ -131,12 +131,11 @@ subfamily Allomyces_macrogynus__KNE57432.1__0
 ======================================================================
 subfamily Allomyces_macrogynus__KNE55683.1__0
   4 seqs, 1 species, 100% Allomyces macrogynus
-  consensus K+ filter: TIGLA  (relaxed match, column 211)
-    context: ...------[TIGLA]MFLSGL...
+  consensus K+ filter: none
   members matching strict TxG[YF]G: 0%   relaxed: 50%
   mean acidic residues per domain: 13.2 (context only - ~10% D/E is normal and this does not discriminate)
   mean coverage of the HMM match columns: 87%
-  -> probably potassium-selective
+  -> no K+ filter - not a K+-selective pore
 
 ======================================================================
 subfamily Cordyceps_militaris__XP_006669503.1__0

@@ -247,14 +247,14 @@ def main():
     out_rows = []
     for sub, want in ranked:
         score, prec, rec, cand, _ = best_split(root, all_tips, want)
-        comp = Counter(sp_of.get(t, "?") for t in want)
+        # sorted, so that ties come out the same way in every run
+        comp = Counter(sp_of.get(t, "?") for t in sorted(want))
         dom, dn = comp.most_common(1)[0]
 
         intruders = sorted(cand - want) if cand else []
         outside = [t for t in all_tips if t not in want]
-        near = sorted(
-            ((min(dist[(t, m)] for m in want), t) for t in outside),
-            key=lambda kv: kv[0])[:args.neighbours]
+        near = sorted((min(dist[(t, m)] for m in want), t)
+                      for t in outside)[:args.neighbours]
 
         print(f"\n{'=' * 70}")
         print(f"subfamily {sub}")

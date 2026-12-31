@@ -233,10 +233,13 @@ architecture: $(RESULTS)/dark_clusters.tsv
 	  --out $(RESULTS)/family_architecture.tsv \
 	  | tee $(RESULTS)/family_architecture.txt
 
-## how conserved the C-terminal domain is, from the sequences `make dark` wrote
+## how conserved the C-terminal domain is, and how many of the family have it
 cterm: $(RESULTS)/dark_cluster_1.faa
 	python3 bin/cterm_domain.py \
 	  --fasta $(RESULTS)/dark_cluster_1.faa \
+	  --regions $(RESULTS)/dark_regions.tsv \
+	  --clusters $(RESULTS)/dark_clusters.tsv \
+	  --segments $(RESULTS)/dark_segments.faa \
 	  --hmm $(RESULTS)/cterm_domain.hmm | tee $(RESULTS)/cterm_domain.txt
 
 ## does the end of the C-terminal domain look like a coiled coil?

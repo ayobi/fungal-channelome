@@ -11,7 +11,7 @@ Spizellomyces_punctatus__XP_016607805.1__0	7	7	Gigaspora margarita	14.3		-1	0.0	
 Rhizophagus_irregularis__XP_025166018.1__0	7	6	Gigaspora margarita	28.6		-1	0.0	0.0	10.14	41.2	inconclusive - domains cover only 41% of the model, the filter region may be absent from these envelopes
 Rhizophagus_irregularis__XP_025187832.2__0	7	2	Rhizophagus irregularis	85.7		-1	0.0	14.3	15.71	81.0	no K+ filter - not a K+-selective pore
 Allomyces_macrogynus__KNE61755.1__0	4	3	Allomyces macrogynus	50.0	TTGYG	189	100.0	100.0	9.75	81.5	potassium-selective (Shaker/K2P-like)
-Allomyces_macrogynus__KNE62264.1__1	4	1	Allomyces macrogynus	100.0	TLAIA	140	0.0	50.0	10.5	70.5	probably potassium-selective
+Allomyces_macrogynus__KNE62264.1__1	4	1	Allomyces macrogynus	100.0		-1	0.0	50.0	10.5	70.5	no K+ filter - not a K+-selective pore
 Allomyces_macrogynus__KNE57432.1__0	4	1	Allomyces macrogynus	100.0		-1	0.0	0.0	8.0	64.3	no K+ filter - not a K+-selective pore
-Allomyces_macrogynus__KNE55683.1__0	4	1	Allomyces macrogynus	100.0	TIGLA	211	0.0	50.0	13.25	87.1	probably potassium-selective
+Allomyces_macrogynus__KNE55683.1__0	4	1	Allomyces macrogynus	100.0		-1	0.0	50.0	13.25	87.1	no K+ filter - not a K+-selective pore
 Cordyceps_militaris__XP_006669503.1__0	4	4	Aspergillus nidulans	25.0		-1	0.0	25.0	12.0	78.8	no K+ filter - not a K+-selective pore

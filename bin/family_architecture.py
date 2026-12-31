@@ -8,18 +8,19 @@ it, or both. This script counts, for each species, how many members have
   a long N-terminal region   from residue 1, at least 500 residues
   a C-terminal region        up to the last residue
 
-and then asks whether the long N-terminal regions of the two Gigaspora
-species are the same thing:
+and then asks whether the long N-terminal regions of the different species
+are the same thing:
 
-  1. Do they fall into the same sequence clusters (30% identity)?
-  2. Does a profile built from the G. margarita regions find those of
-     G. rosea?
-  3. In each whole proteome, how many proteins have the region together with
-     a channel domain, and how many have it without one?
+  1. Do those of the two Gigaspora species fall into the same sequence
+     clusters (30% identity)?
+  2. Does a profile built from the G. margarita regions find those of the
+     other species?
+  3. In each whole Gigaspora proteome, how many proteins have the region
+     together with a channel domain, and how many have it without one?
 
 This matters because a region that is joined to the channel in one genome
-only could be two neighbouring genes merged by mistake. The same join in two
-genomes that were annotated independently is hard to explain that way.
+only could be two neighbouring genes merged by mistake. The same join in
+several genomes that were annotated independently is hard to explain that way.
 
 Part 3 needs the proteomes and is skipped if they are not there.
 
@@ -79,7 +80,8 @@ def family_members(regions, clusters):
             members[(r["species"], r["protein"])] = {
                 "species": r["species"], "protein": r["protein"],
                 "length": int(r["length"]), "annotated": int(r["annotated"]),
-                "n_term": 0, "c_term": 0, "n_cluster": "", "n_segment": ""}
+                "n_term": 0, "c_term": 0, "n_cluster": "", "n_segment": "",
+                "c_cluster": "", "c_segment": ""}
     for r in clusters:
         m = members.get((r["species"], r["protein"]))
         if m is None or r["subfamily"] != family:
@@ -88,7 +90,8 @@ def family_members(regions, clusters):
         if start == 1:
             m.update(n_term=end, n_cluster=r["cluster"], n_segment=r["segment"])
         elif end == m["length"]:
-            m["c_term"] = end - start + 1
+            m.update(c_term=end - start + 1, c_cluster=r["cluster"],
+                     c_segment=r["segment"])
     return family, list(members.values())
 
 
@@ -176,20 +179,23 @@ def report_same_region(members, segments):
               f"{sp.replace('_', ' ')} regions are in the {len(shared)} "
               f"clusters that hold both species")
 
-    print("\n2. Profile from Gigaspora margarita against Gigaspora rosea\n")
-    have = {sp: {m["n_segment"]: segments[m["n_segment"]] for m in long_n
-                 if m["species"] == sp and m["n_segment"] in segments}
-            for sp in (MARGARITA, ROSEA)}
+    print("\n2. Profile from Gigaspora margarita against the other species\n")
+    have = defaultdict(dict)
+    for m in long_n:
+        if m["n_segment"] in segments:
+            have[m["species"]][m["n_segment"]] = segments[m["n_segment"]]
     if len(have[MARGARITA]) < 5 or not have[ROSEA]:
         print("  not enough sequences to test")
         return None
     hmm = build_profile(list(have[MARGARITA].values()), b"n_terminal_region")
-    found = search(hmm, have[ROSEA])
     print(f"  built from {len(have[MARGARITA])} regions, {hmm.M} columns")
-    print(f"  finds {len(found)} of {len(have[ROSEA])} Gigaspora rosea regions "
-          f"(E < {EVALUE:g}, at least half of the profile)")
-    return build_profile([s for d in have.values() for s in d.values()],
-                         b"n_terminal_region")
+    print(f"  a hit needs E < {EVALUE:g} and at least half of the profile\n")
+    for sp in sorted(have, key=lambda sp: -len(have[sp])):
+        if sp != MARGARITA:
+            print(f"  finds {len(search(hmm, have[sp]))} of {len(have[sp])} "
+                  f"{sp.replace('_', ' ')} regions")
+    return build_profile([s for sp in (MARGARITA, ROSEA)
+                          for s in have[sp].values()], b"n_terminal_region")
 
 
 def report_proteomes(hmm, proteome_dir, channel):
@@ -250,7 +256,7 @@ def self_test():
     check(got == {(MARGARITA, True): 6, (MARGARITA, False): 2,
                   (ROSEA, True): 3, (ROSEA, False): 5},
           "members with and without the region are counted per species")
-    check(all(m["c_term"] == 120 for m in members),
+    check(all(m["c_term"] == 120 and m["c_cluster"] == "9" for m in members),
           "a stretch up to the last residue is read as C-terminal")
 
     margarita = [s for n, s in segments.items() if n[0] == "m"]

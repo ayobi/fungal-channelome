@@ -104,14 +104,31 @@ def column_consensus(seqs, min_occupancy=0.5):
     return "".join(out)
 
 
-def find_filter(consensus):
-    """Return (match_text, start, strict) for the best K+ filter match."""
+def filter_column(aligned):
+    """The match column where the strict motif starts in most sequences.
+
+    Every sequence is aligned to the same model, so the filter has one column.
+    None if no sequence has the strict motif.
+    """
+    starts = Counter(m.start() for m in map(K_FILTER_STRICT.search, aligned) if m)
+    return starts.most_common(1)[0][0] if starts else None
+
+
+def find_filter(consensus, column=None):
+    """Return (match_text, start, strict) for the best K+ filter match.
+
+    The relaxed pattern is short enough to turn up anywhere in a domain. If the
+    column of the filter is known, a relaxed match only counts there.
+    """
     m = K_FILTER_STRICT.search(consensus)
     if m:
         return m.group(0), m.start(), True
-    m = K_FILTER.search(consensus)
-    if m:
-        return m.group(0), m.start(), False
+    near = (range(len(consensus)) if column is None
+            else range(max(0, column - 3), column + 4))
+    for i in near:
+        m = K_FILTER.match(consensus, i)
+        if m:
+            return m.group(0), i, False
     return None, -1, False
 
 
@@ -192,6 +209,15 @@ def self_test():
     txt4, _, _ = find_filter("MMMMAAGAGAAMM")
     ok = txt4 is None
     print(f"  {'PASS' if ok else 'FAIL'}  bare G.G is not called a filter ({txt4})")
+    ok_all &= ok
+
+    # the relaxed pattern counts at the filter's own column only
+    where = filter_column(["MMMMMMMMTVGYGM", "MMMMMMMMTIGFGM", "MMMMMMMMMMMMMM"])
+    here, _, _ = find_filter("MMMMMMMMTIGLAM", where)
+    elsewhere, _, _ = find_filter("MTLAIAMMMMMMMM", where)
+    ok = where == 8 and here == "TIGLA" and elsewhere is None
+    print(f"  {'PASS' if ok else 'FAIL'}  a relaxed match counts at the filter's "
+          f"column ({here}) and not elsewhere ({elsewhere})")
     ok_all &= ok
 
     cons = column_consensus(["ACDT-GYG", "ACDTVGYG", "ACDTVGYG"])
@@ -287,6 +313,11 @@ def main():
     for tip, seq in aln.items():
         groups[sub_of.get(tip, "?")].append((tip, seq))
 
+    column = filter_column(trimmed)
+    if column is not None:
+        print(f"the strict filter starts at column {column}, so a relaxed match "
+              f"only counts there")
+
     ranked = sorted(groups.items(), key=lambda kv: -len(kv[1]))[:args.top]
     out_rows = []
     for sub, members in ranked:
@@ -294,7 +325,7 @@ def main():
         comp = Counter(sp_of.get(t, species_of(t)) for t, _ in members)
         dom, dn = comp.most_common(1)[0]
         cons = column_consensus(seqs)
-        txt, pos, strict = find_filter(cons)
+        txt, pos, strict = find_filter(cons, column)
         frac_strict = member_fraction(seqs, K_FILTER_STRICT)
         frac_loose = member_fraction(seqs, K_FILTER)
         acid = acidic_density(seqs)

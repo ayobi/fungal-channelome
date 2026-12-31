@@ -76,3 +76,15 @@
   111-120                      41%                               11%
   121-130                       8%                                3%
   131-136                       0%                                0%
+
+3. The domain in the whole family
+
+  90 of the 119 family members have a C-terminal region outside Pfam
+  65 of these are the members described above
+  the profile finds 20 of the other 25 (E < 1e-10, at least half of the profile)
+
+                             members   C-terminal region   with the domain
+  Gigaspora margarita             71                  57                55
+  Gigaspora rosea                 46                  31                28
+  Rhizophagus irregularis          2                   2                 2
+  all                            119                  90                85

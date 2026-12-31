@@ -20,7 +20,8 @@ cluster 2: 28 distinct regions in 28 proteins, 2 species
     middle third          10/28
   relative position median 0.33 (range 0.26-0.39)
   proteins carrying more than one segment of this cluster: 0/28
-  -> one copy per protein, but position varies (spread 0.13 of protein length). Not a fixed-position domain on this evidence.
+  -> one copy per protein, positions spanning 0.13 of protein length.
+     Consistent with a domain at a fixed position.
 
 ====================================================================
 cluster 3: 26 distinct regions in 26 proteins, 2 species
@@ -31,7 +32,8 @@ cluster 3: 26 distinct regions in 26 proteins, 2 species
     middle third          12/26
   relative position median 0.33 (range 0.30-0.37)
   proteins carrying more than one segment of this cluster: 0/26
-  -> one copy per protein, but position varies (spread 0.07 of protein length). Not a fixed-position domain on this evidence.
+  -> one copy per protein, positions spanning 0.07 of protein length.
+     Consistent with a domain at a fixed position.
 
 ====================================================================
 cluster 4: 17 distinct regions in 17 proteins, 2 species

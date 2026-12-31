@@ -152,6 +152,28 @@ def placement(segs, lengths):
     return buckets, rels, per_protein
 
 
+def position_verdict(buckets, rels, repeats):
+    """Does the region sit at a fixed place in its proteins?
+
+    What decides is how far the midpoints spread. The thirds only describe the
+    place: a region whose midpoint lies a third of the way along falls on both
+    sides of that line, even if it starts at residue 1 in every protein.
+    """
+    if repeats:
+        return ("  -> repeated within proteins: an internal repeat rather than "
+                "a single domain.")
+    dom = max(buckets, key=lambda k: buckets[k]) if buckets else "?"
+    frac = buckets[dom] / max(1, sum(buckets.values()))
+    spread = (max(rels) - min(rels)) if rels else 0.0
+    if rels and spread <= 0.25:
+        where = f"{frac:.0%} in the {dom}, " if frac >= 0.8 else ""
+        return (f"  -> one copy per protein, {where}positions spanning "
+                f"{spread:.2f} of protein length.\n"
+                f"     Consistent with a domain at a fixed position.")
+    return (f"  -> one copy per protein, but position varies (spread "
+            f"{spread:.2f} of protein length). Not a fixed-position domain on "
+            f"this evidence.")
+
 
 def search_cmd(query_fa, proteome, res, tmp, min_id, cov, threads):
     """Build the mmseqs easy-search command.
@@ -218,6 +240,16 @@ def self_test():
     ok = b["C-terminal third"] == 1
     print(f"  {'PASS' if ok else 'FAIL'}  a late segment reads C-terminal "
           f"({dict(b)})")
+    ok_all &= ok
+
+    # all three start at residue 1; their midpoints fall on both sides of a third
+    segs = [{"species": "Sp", "protein": p, "seg_from": 1, "seg_to": n}
+            for p, n in (("P1", 620), ("P2", 700), ("P3", 640))]
+    b, rels, _ = placement(segs, {("Sp", p): 1000 for p in ("P1", "P2", "P3")})
+    ok = (len(b) == 2 and "fixed position" in position_verdict(b, rels, 0)
+          and "position varies" in position_verdict(b, [0.1, 0.5, 0.9], 0))
+    print(f"  {'PASS' if ok else 'FAIL'}  a region that straddles a third is still "
+          f"at a fixed position ({dict(b)})")
     ok_all &= ok
 
     segs = [
@@ -373,20 +405,7 @@ def main():
                   f"(range {rs[0]:.2f}-{rs[-1]:.2f})")
         print(f"  proteins carrying more than one segment of this cluster: "
               f"{repeats}/{len(per)}")
-        dom = max(buckets, key=lambda k: buckets[k]) if buckets else "?"
-        frac = buckets[dom] / max(1, sum(buckets.values()))
-        spread = (max(rels) - min(rels)) if rels else 0.0
-        if repeats:
-            print(f"  -> repeated within proteins: an internal repeat rather than "
-                  f"a single domain.")
-        elif frac >= 0.8 and spread <= 0.25:
-            print(f"  -> one copy per protein, {frac:.0%} in the {dom}, positions "
-                  f"spanning {spread:.2f} of protein length.")
-            print(f"     Consistent with a domain at a fixed position.")
-        else:
-            print(f"  -> one copy per protein, but position varies "
-                  f"(spread {spread:.2f} of protein length). Not a fixed-position "
-                  f"domain on this evidence.")
+        print(position_verdict(buckets, rels, repeats))
 
     # architecture: for proteins in two clusters, which segment comes first
     pairs = Counter()
