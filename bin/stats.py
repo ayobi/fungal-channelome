@@ -101,6 +101,49 @@ def fisher_exact(a, b, c, d):
                if prob(x) <= p_obs + 1e-12)
 
 
+def ranks(values):
+    """Ranks from 1, with tied values given their mean rank."""
+    order = sorted(range(len(values)), key=lambda i: values[i])
+    out = [0.0] * len(values)
+    i = 0
+    while i < len(order):
+        j = i
+        while j + 1 < len(order) and values[order[j + 1]] == values[order[i]]:
+            j += 1
+        for k in range(i, j + 1):
+            out[order[k]] = (i + j) / 2 + 1
+        i = j + 1
+    return out
+
+
+def spearman(x, y):
+    """Spearman's rho: the correlation of the ranks."""
+    x, y = ranks(x), ranks(y)
+    mx, my = statistics.fmean(x), statistics.fmean(y)
+    top = sum((a - mx) * (b - my) for a, b in zip(x, y))
+    return top / math.sqrt(sum((a - mx) ** 2 for a in x)
+                           * sum((b - my) ** 2 for b in y))
+
+
+def quality(path, scored, man):
+    """Does the index follow assembly quality? Printed for all species and
+    within the two halves of the tree, because both could follow phylogeny."""
+    with open(path) as fh:
+        busco = {r["species"]: r for r in csv.DictReader(fh, delimiter="\t")}
+    both = [s for s in scored if s in busco]
+    dikarya = [s for s in both
+               if man.get(s, {}).get("clade", "").startswith(DIKARYA)]
+    print(f"\n{'=' * 68}\nSpearman's rho of the index with BUSCO")
+    print(f"  {'':<18}{'n':>3}{'duplicated':>13}{'complete':>11}")
+    for label, group in (("all species", both), ("Dikarya", dikarya),
+                         ("early-diverging",
+                          [s for s in both if s not in dikarya])):
+        index = [scored[s] for s in group]
+        rho = [spearman(index, [float(busco[s][c]) for s in group])
+               for c in ("duplicated_pct", "complete_pct")]
+        print(f"  {label:<18}{len(group):>3}{rho[0]:>+13.2f}{rho[1]:>+11.2f}")
+
+
 def power_sim(n_a, n_b, effect, spread, n_sim=4000, alpha=0.05, seed=1):
     """Chance of detecting a multiplicative effect at these group sizes.
 
@@ -174,6 +217,7 @@ def main():
         formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--expansion", default="results/expansion.tsv")
     ap.add_argument("--manifest", default="config/species_manifest.tsv")
+    ap.add_argument("--busco", help="also correlate the index with BUSCO")
     ap.add_argument("--group", choices=["recorded", "any-ephys", "both"],
                     default="both")
     ap.add_argument("--exclude", action="append", default=[],
@@ -207,6 +251,8 @@ def main():
     for mode in (["recorded", "any-ephys"] if args.group == "both"
                  else [args.group]):
         run(mode, scored, man, args.perm, args.power)
+    if args.busco:
+        quality(args.busco, scored, man)
     return 0
 
 

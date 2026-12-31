@@ -41,3 +41,10 @@ grouping: any-ephys
   Fisher exact p = 0.2821
 
   power to detect a 1.5x effect at n=11/5: 18%  (log-sd 0.44)
+
+====================================================================
+Spearman's rho of the index with BUSCO
+                      n   duplicated   complete
+  all species        16        +0.64      -0.61
+  Dikarya             8        +0.38      -0.21
+  early-diverging     8        +0.24      -0.33

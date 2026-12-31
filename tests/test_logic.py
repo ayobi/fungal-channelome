@@ -254,6 +254,19 @@ def test_summarize_end_to_end():
             FAILURES.append("summary.txt not written")
 
 
+def test_spearman():
+    print("\nrank correlation:")
+    from stats import spearman
+    for label, got, want in (
+            ("same order", spearman([1, 2, 3, 4], [10, 20, 30, 99]), 1.0),
+            ("reversed", spearman([1, 2, 3, 4], [4, 3, 2, 1]), -1.0),
+            ("with ties", spearman([1, 2, 2, 3], [1, 2, 3, 4]), 0.9487)):
+        ok = abs(got - want) < 1e-4
+        print(f"  {'PASS' if ok else 'FAIL'}  {label}: rho = {got:.4f} (want {want})")
+        if not ok:
+            FAILURES.append(f"spearman, {label}: {got} != {want}")
+
+
 def main():
     print("=" * 68)
     print("fungal-channelome self-test (no network, no sequence data)")
@@ -263,6 +276,7 @@ def main():
     test_dedupe()
     test_pore_flag()
     test_summarize_end_to_end()
+    test_spearman()
     print("\n" + "=" * 68)
     if FAILURES:
         print(f"{len(FAILURES)} FAILURE(S):")

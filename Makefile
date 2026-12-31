@@ -214,6 +214,7 @@ stats: $(RESULTS)/expansion.tsv
 	python3 bin/stats.py \
 	  --expansion $(RESULTS)/expansion.tsv \
 	  --manifest config/species_manifest.tsv \
+	  --busco $(RESULTS)/busco.tsv \
 	  --power | tee $(RESULTS)/stats.txt
 
 ## how often that test would find a real difference (Table 2, about two minutes)

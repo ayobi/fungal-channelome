@@ -15,6 +15,13 @@ WORK="${WORK:-work}"
 RESULTS="${RESULTS:-results}"
 PFAM_URL="${PFAM_URL:-https://ftp.ebi.ac.uk/pub/databases/Pfam/current_release}"
 
+# The Pfam release behind the results in this repository. The Pfam file does not
+# state its own release, and the site only names its current one, so the release
+# is noted here with the date of our download. It was read from that site on
+# 2026-12-23. A file downloaded on any other day is looked up instead.
+PFAM_USED_DATE="2026-12-17"
+PFAM_USED="39.0 (September 2026)"
+
 missing=0
 
 ask() {                       # ask <label> <command...>
@@ -77,21 +84,26 @@ EOF
   # Pfam.version.gz states the release number outright; relnotes.txt is the
   # fallback for older mirrors that lack it.
   pf="$WORK/pfam/Pfam-A.hmm.gz"
-  [ -f "$pf" ] && printf '  %-22s %s\n' "Pfam downloaded" \
-    "$(date -u -r "$pf" '+%Y-%m-%d' 2>/dev/null || echo unknown)"
+  day=""
+  [ -f "$pf" ] && day=$(date -u -r "$pf" '+%Y-%m-%d' 2>/dev/null || echo unknown)
+  [ -n "$day" ] && printf '  %-22s %s\n' "Pfam downloaded" "$day"
 
-  rel=$(curl -sL --max-time 25 "$PFAM_URL/Pfam.version.gz" 2>/dev/null \
-        | gunzip -c 2>/dev/null | grep -i 'release\|date' | head -2 | tr '\n' ' ')
-  [ -z "$rel" ] && rel=$(curl -sL --max-time 25 "$PFAM_URL/relnotes.txt" \
-        2>/dev/null | grep -im1 release | sed 's/^[[:space:]]*//')
-  if [ -n "$rel" ]; then
-    printf '  %-22s %s\n' "Pfam at that URL" "$(echo "$rel" | sed 's/  */ /g')"
-    echo
-    echo "  NOTE: read from $PFAM_URL just now. If 'Pfam downloaded' above is"
-    echo "  older than this release, it is NOT the release you scanned with."
-    echo "  Pin PFAM_URL to a numbered release before submission."
+  if [ "$day" = "$PFAM_USED_DATE" ]; then
+    printf '  %-22s %s\n' "Pfam release" "$PFAM_USED"
   else
-    printf '  %-22s %s\n' "Pfam release" "could not reach $PFAM_URL"
+    rel=$(curl -sL --max-time 25 "$PFAM_URL/Pfam.version.gz" 2>/dev/null \
+          | gunzip -c 2>/dev/null | grep -i 'release\|date' | head -2 | tr '\n' ' ')
+    [ -z "$rel" ] && rel=$(curl -sL --max-time 25 "$PFAM_URL/relnotes.txt" \
+          2>/dev/null | grep -im1 release | sed 's/^[[:space:]]*//')
+    if [ -n "$rel" ]; then
+      printf '  %-22s %s\n' "Pfam at that URL" "$(echo "$rel" | sed 's/  */ /g')"
+      echo
+      echo "  NOTE: read from $PFAM_URL just now. If 'Pfam downloaded' above is"
+      echo "  older than this release, it is NOT the release you scanned with."
+      echo "  Pin PFAM_URL to a numbered release before submission."
+    else
+      printf '  %-22s %s\n' "Pfam release" "could not reach $PFAM_URL"
+    fi
   fi
 
   if [ "$missing" -gt 0 ]; then

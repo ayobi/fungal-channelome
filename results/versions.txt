@@ -1,5 +1,5 @@
 Tool and database versions
-generated 2026-12-31 01:59 UTC on Linux 7.0.0-38-generic
+generated 2026-12-31 02:10 UTC on Linux 7.0.0-38-generic
 
   conda env              base
   python path            /home/csb/miniforge3/bin/python3
@@ -15,4 +15,4 @@ generated 2026-12-31 01:59 UTC on Linux 7.0.0-38-generic
   busco lineage          fungi_odb10
 
   Pfam downloaded        2026-12-17
-  Pfam release           could not reach https://ftp.ebi.ac.uk/pub/databases/Pfam/current_release
+  Pfam release           39.0 (September 2026)
