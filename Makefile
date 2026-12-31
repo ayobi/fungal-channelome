@@ -5,7 +5,7 @@ WORK     := work
 RESULTS  := results
 CPUS     ?= 4
 
-.PHONY: all test pfam proteomes profiles scan summarize diagnose heatmap redundancy control phylogeny clades busco reference motifs annotate dark context figures stats versions rescan clean
+.PHONY: all test pfam proteomes profiles scan summarize diagnose heatmap redundancy control phylogeny clades busco reference motifs annotate dark context figures stats power cterm versions rescan clean
 
 all: summarize
 
@@ -20,6 +20,10 @@ test:
 	python3 bin/dark_regions.py --self-test
 	@echo
 	python3 bin/cluster_context.py --self-test
+	@echo
+	python3 bin/power_table.py --self-test
+	@echo
+	python3 bin/cterm_domain.py --self-test
 
 ## download Pfam-A.hmm and the clan table (~400 MB compressed)
 pfam: $(WORK)/pfam/Pfam-A.hmm.gz $(WORK)/pfam/Pfam-A.clans.tsv.gz
@@ -193,6 +197,18 @@ stats: $(RESULTS)/expansion.tsv
 	  --expansion $(RESULTS)/expansion.tsv \
 	  --manifest config/species_manifest.tsv \
 	  --power | tee $(RESULTS)/stats.txt
+
+## how often that test would find a real difference (Table 2, about two minutes)
+power: $(RESULTS)/expansion.tsv
+	python3 bin/power_table.py \
+	  --expansion $(RESULTS)/expansion.tsv \
+	  --manifest config/species_manifest.tsv | tee $(RESULTS)/power.txt
+
+## how conserved the C-terminal domain is, from the sequences `make dark` wrote
+cterm: $(RESULTS)/dark_cluster_1.faa
+	python3 bin/cterm_domain.py \
+	  --fasta $(RESULTS)/dark_cluster_1.faa \
+	  --hmm $(RESULTS)/cterm_domain.hmm | tee $(RESULTS)/cterm_domain.txt
 
 ## draw the publication figures as vector SVG into results/figures
 figures: $(RESULTS)/expansion.tsv $(RESULTS)/subfamilies.tsv

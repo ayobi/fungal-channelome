@@ -1,0 +1,8 @@
+16 scored genomes, standard deviation of the logged index 0.436
+10000 made-up datasets per number, 2000 permutations each, seed 1
+
+  recorded / control            1.5x effect    2x effect
+  5 / 11 (recordings only)            31.6%        70.2%
+  11 / 5 (any evidence)               17.7%        41.7%
+  12 / 20                             62.1%        96.7%
+  12 / 40                             72.2%        98.8%

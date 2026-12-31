@@ -16,12 +16,12 @@ does not model.
 
 ## Requirements
 
-- Python 3.9+ with `pyhmmer`
+- Python 3.9+ with `pyhmmer` and `numpy`
 - `mmseqs2`, `veryfasttree`, `busco`, and the NCBI `datasets` CLI
 - About 1 GB of disk for the Pfam release
 
 ```bash
-pip install pyhmmer
+pip install pyhmmer numpy
 conda install -c bioconda mmseqs2 veryfasttree busco ncbi-datasets-cli
 ```
 
@@ -39,9 +39,12 @@ make motifs        # potassium selectivity filter calls
 make annotate      # full-Pfam annotation of the largest subfamilies
 make dark          # regions Pfam does not model, and whether they match
 make context       # where those regions sit, and whether they are family-specific
+make cterm         # how conserved the C-terminal domain is
+make stats         # recorded vs not recorded, as reported in the paper
+make power         # how often that test would find a real difference (Table 2)
 ```
 
-`make` with no target lists everything.
+Each target is described by the comment above it in the `Makefile`.
 
 ## Layout
 

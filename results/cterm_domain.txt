@@ -1,0 +1,78 @@
+65 members, median length 119 (66 to 202)
+
+1. The signature, lined up on WFP
+
+  63 of 65 members contain WFP (0 of them more than once)
+  61 of 65 have at least 20 residues before it, and only those are used here
+
+  position  most common residues
+       -20    E  61%  K  31%  D   3%
+       -19    I  77%  V  18%  F   3%
+       -18    L  79%  I  21%
+       -17    S  31%  A  30%  E  25%
+       -16  * E  97%  D   2%  V   2%
+       -15  * I 100%
+       -14  * E 100%
+       -13  * L  95%  S   5%
+       -12    F  74%  L  25%  H   2%
+       -11    Y  72%  W  20%  C   7%
+       -10    M  74%  L  26%
+        -9    L  84%  F  15%  S   2%
+        -8  * P  98%  H   2%
+        -7    Y  39%  H  38%  Q   8%
+        -6  * Q  98%  L   2%
+        -5  * R  98%  K   2%
+        -4  * R  95%  H   2%  K   2%
+        -3    K  82%  W  13%  L   2%
+        -2    E  28%  N  23%  K  21%
+        -1    N  74%  H   8%  D   5%
+         1  * W 100%
+         2  * F 100%
+         3  * P 100%
+
+  * the same residue in at least 90% of the 61 members (WFP by definition)
+  the signature starts at position -16: 11 of its 19 positions are conserved
+  pattern    E-I-E-L-x(4)-P-x-Q-R-R-x(3)-W-F-P
+  consensus  EIELFYMLPYQRRKENWFP
+
+2. The profile, built from all 65 members
+
+  136 columns
+  12 have the same residue in at least 90% of all members
+  the last of these is column 30
+
+    column   3  L  59 of 65 (90.8%)
+    column  12  E  59 of 65 (90.8%)
+    column  13  I  61 of 65 (93.8%)
+    column  14  E  61 of 65 (93.8%)
+    column  15  L  59 of 65 (90.8%)
+    column  20  P  62 of 65 (95.4%)
+    column  22  Q  62 of 65 (95.4%)
+    column  23  R  62 of 65 (95.4%)
+    column  24  R  60 of 65 (92.3%)
+    column  28  W  63 of 65 (96.9%)
+    column  29  F  63 of 65 (96.9%)
+    column  30  P  63 of 65 (96.9%)
+
+  111 columns have a residue in at least half the members, the last one is column 112
+
+  most common residue, shown where at least half the members have it:
+      1  .FL.LKAEIL.EIELFYMLP.QRRK.NWFP..IFY.....KL...I..I...KW....KP
+     61  ..S..L...................I..................................
+    121  ................
+
+  columns   members with a residue   members with the most common one
+    1-10                       84%                               55%
+   11-20                       95%                               78%
+   21-30                       97%                               79%
+   31-40                       95%                               47%
+   41-50                      100%                               42%
+   51-60                       90%                               45%
+   61-70                       98%                               43%
+   71-80                       92%                               31%
+   81-90                       81%                               28%
+   91-100                      72%                               18%
+  101-110                      63%                               20%
+  111-120                      41%                               11%
+  121-130                       8%                                3%
+  131-136                       0%                                0%

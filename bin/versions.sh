@@ -38,6 +38,7 @@ ask() {                       # ask <label> <command...>
 
   ask "python"        python3 --version
   ask "pyhmmer"       python3 -c "import pyhmmer; print(pyhmmer.__version__)"
+  ask "numpy"         python3 -c "import numpy; print(numpy.__version__)"
 
   # pyhmmer does not expose the bundled HMMER version as an attribute, but
   # every profile it writes carries it in the first line. Building a throwaway
